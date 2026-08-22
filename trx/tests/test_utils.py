@@ -2,7 +2,7 @@
 """Tests for utility functions in trx.utils."""
 
 import logging
-import os
+from pathlib import Path
 import tempfile
 from unittest.mock import MagicMock, patch
 
@@ -52,6 +52,7 @@ def test_close_or_delete_mmap_np_memmap(tmp_path):
     tmp_name = tmp_path / "test.mmap"
     mmap_arr = np.memmap(tmp_name, dtype="float32", mode="w+", shape=(10,))
     close_or_delete_mmap(mmap_arr)
+    assert mmap_arr._mmap.closed
     assert tmp_name.exists()
 
 
@@ -119,7 +120,7 @@ def test_load_matrix_in_any_format_txt():
         matrix = load_matrix_in_any_format(tmp_name)
         np.testing.assert_allclose(matrix, [[1, 2, 3], [4, 5, 6]])
     finally:
-        os.remove(tmp_name)
+        Path(tmp_name).unlink()
 
 
 def test_load_matrix_in_any_format_npy():
@@ -133,7 +134,7 @@ def test_load_matrix_in_any_format_npy():
         matrix = load_matrix_in_any_format(tmp_name)
         np.testing.assert_array_equal(matrix, data)
     finally:
-        os.remove(tmp_name)
+        Path(tmp_name).unlink()
 
 
 def test_load_matrix_in_any_format_error():
@@ -187,7 +188,7 @@ def test_get_reference_info_wrapper_nifti_header(nifti_ref):
 
 def test_get_reference_info_wrapper_nifti_file(tmp_path, nifti_ref):
     """Test get_reference_info_wrapper with a Nifti filename."""
-    path = os.path.join(tmp_path, "test.nii.gz")
+    path = tmp_path / "test.nii.gz"
     nib.save(nifti_ref, path)
     affine, dimensions, voxel_sizes, voxel_order = get_reference_info_wrapper(path)
     assert np.allclose(affine, nifti_ref.affine)
