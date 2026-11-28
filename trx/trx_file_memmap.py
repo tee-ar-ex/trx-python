@@ -1934,42 +1934,54 @@ class TrxFile:
         sft : StatefulTractogram class instance
             Input tractogram.
         dtype_dict : dict or None, optional
-            Mapping of target dtypes for positions, offsets, dpv, and dps. When
-            None, uses ``sft.dtype_dict`` or sensible defaults.
+            Output dtypes overriding the position, offset, dpv, and dps
+            dtypes inferred from the tractogram. Signed inferred offsets
+            are stored as uint32 or uint64 without narrowing.
 
         Returns
         -------
         TrxFile
             TRX representation of the StatefulTractogram.
+
+        Raises
+        ------
+        ValueError
+            If a requested position or offset dtype violates the TRX format,
+            or an offset cannot be represented in the output dtype.
         """
-        if dtype_dict is None:
-            dtype_dict = {}
+        source_dtypes = sft.dtype_dict
+        overrides = {} if dtype_dict is None else dtype_dict
+        dtypes = {
+            "positions": np.float32,
+            "offsets": np.uint32,
+            "dpv": source_dtypes.get("dpp", {}),
+            "dps": {},
+            **source_dtypes,
+            **overrides,
+        }
+        if "dpp" in overrides and "dpv" not in overrides:
+            dtypes["dpv"] = overrides["dpp"]
 
-        if len(sft.dtype_dict) > 0:
-            dtype_dict = sft.dtype_dict
-        if "dpp" in dtype_dict:
-            dtype_dict["dpv"] = dtype_dict.pop("dpp")
-        elif len(dtype_dict) == 0:
-            dtype_dict = {
-                "positions": np.float32,
-                "offsets": np.uint32,
-                "dpv": {},
-                "dps": {},
-            }
-
-        positions_dtype = dtype_dict["positions"]
-        offsets_dtype = dtype_dict["offsets"]
-
-        if not np.issubdtype(positions_dtype, np.floating):
-            logging.warning(
-                f"Casting positions as {positions_dtype}, considering using a floating "
-                "point dtype."
+        positions_dtype = np.dtype(dtypes["positions"])
+        offsets_dtype = np.dtype(dtypes["offsets"])
+        if "offsets" not in overrides and offsets_dtype.kind == "i":
+            offsets_dtype = np.dtype(
+                np.uint64 if offsets_dtype.itemsize > 4 else np.uint32
             )
 
-        if not np.issubdtype(offsets_dtype, np.integer):
-            logging.warning(
-                f"Casting offsets as {offsets_dtype}, considering using a integer "
-                "dtype."
+        if positions_dtype.name not in ("float16", "float32", "float64"):
+            raise ValueError("TRX positions must use float16, float32 or float64.")
+        if offsets_dtype.name not in ("uint32", "uint64"):
+            raise ValueError("TRX offsets must use uint32 or uint64.")
+
+        offsets = sft.streamlines._offsets
+        if offsets.dtype.kind not in ("i", "u"):
+            raise ValueError("TRX input offsets must be integers.")
+        if offsets.size and (
+            int(offsets.min()) < 0 or int(offsets.max()) > np.iinfo(offsets_dtype).max
+        ):
+            raise ValueError(
+                f"TRX offsets cannot be represented as {offsets_dtype.name}."
             )
 
         tgm = TrxFile(
@@ -1991,24 +2003,20 @@ class TrxFile:
 
         tmp_streamlines = deepcopy(sft.streamlines)
 
-        # Cast the int64 of Nibabel to uint32
+        # Store offsets in a TRX-compatible unsigned dtype.
         tmp_streamlines._offsets = tmp_streamlines._offsets.astype(offsets_dtype)
         tmp_streamlines._data = tmp_streamlines._data.astype(positions_dtype)
 
         tgm.streamlines = tmp_streamlines
         for key in sft.data_per_point:
-            dtype_to_use = (
-                dtype_dict["dpv"][key] if key in dtype_dict["dpv"] else np.float32
-            )
+            dtype_to_use = dtypes["dpv"][key] if key in dtypes["dpv"] else np.float32
             tgm.data_per_vertex[key] = sft.data_per_point[key]
             tgm.data_per_vertex[key]._data = sft.data_per_point[key]._data.astype(
                 dtype_to_use
             )
 
         for key in sft.data_per_streamline:
-            dtype_to_use = (
-                dtype_dict["dps"][key] if key in dtype_dict["dps"] else np.float32
-            )
+            dtype_to_use = dtypes["dps"][key] if key in dtypes["dps"] else np.float32
             tgm.data_per_streamline[key] = sft.data_per_streamline[key].astype(
                 dtype_to_use
             )
