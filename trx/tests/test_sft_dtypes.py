@@ -5,7 +5,9 @@ from zipfile import ZipFile
 import nibabel as nib
 import numpy as np
 import pytest
+from typer.testing import CliRunner
 
+from trx.cli import app
 import trx.trx_file_memmap as tmm
 
 pytest.importorskip("dipy")
@@ -89,3 +91,36 @@ def test_from_sft_rejects_overflow_before_cast(tractogram, offset):
     with pytest.raises(ValueError, match="TRX offsets cannot be represented as uint32"):
         tmm.TrxFile.from_sft(sft, dtype_dict={"offsets": np.uint32})
     assert (sft.space, sft.origin) == (Space.VOX, Origin.TRACKVIS)
+
+
+@pytest.mark.parametrize("offsets_dtype", ["uint32", "int64"])
+def test_convert_enforces_output_dtypes(tractogram, tmp_path, offsets_dtype):
+    sft, _ = tractogram
+    source = tmp_path / "input.trk"
+    output = tmp_path / "converted.trx"
+    save_tractogram(sft, source)
+
+    result = CliRunner().invoke(
+        app,
+        [
+            "convert",
+            str(source),
+            str(output),
+            "--offsets-dtype",
+            offsets_dtype,
+            "--positions-dtype",
+            "float64",
+        ],
+    )
+
+    if offsets_dtype == "int64":
+        assert result.exit_code == 1
+        assert isinstance(result.exception, ValueError)
+        assert "TRX offsets must use uint32 or uint64" in str(result.exception)
+        assert not output.exists()
+    else:
+        assert result.exit_code == 0
+        with ZipFile(output) as archive:
+            assert "positions.3.float64" in archive.namelist()
+            offsets = np.frombuffer(archive.read("offsets.uint32"), dtype="<u4")
+        np.testing.assert_array_equal(offsets, [0, 2, 5])
