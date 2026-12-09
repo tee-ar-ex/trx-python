@@ -31,22 +31,65 @@ class TrxBackend(Protocol):
 
     @classmethod
     def can_load(cls, path: str) -> bool:
-        """Return True if ``path`` is a container this backend can read."""
+        """Return True if ``path`` is a container this backend can read.
+
+        Parameters
+        ----------
+        path : str
+            Path of the file or folder to check.
+
+        Returns
+        -------
+        bool
+            Whether this backend can read ``path``.
+        """
         ...
 
     @classmethod
     def can_save(cls, path: str) -> bool:
-        """Return True if ``path`` names a container this backend can write."""
+        """Return True if ``path`` names a container this backend can write.
+
+        Parameters
+        ----------
+        path : str
+            Destination path to check.
+
+        Returns
+        -------
+        bool
+            Whether this backend can write to ``path``.
+        """
         ...
 
     @classmethod
     def load(cls, path: str) -> "TrxFile":
-        """Read ``path`` and return a :class:`TrxFile`."""
+        """Read ``path`` and return a :class:`TrxFile`.
+
+        Parameters
+        ----------
+        path : str
+            Path of the file or folder to read.
+
+        Returns
+        -------
+        TrxFile
+            The loaded tractogram.
+        """
         ...
 
     @classmethod
     def save(cls, tgm: "TrxFile", path: str, **options: Any) -> None:
-        """Write ``tgm`` to ``path``."""
+        """Write ``tgm`` to ``path``.
+
+        Parameters
+        ----------
+        tgm : TrxFile
+            The tractogram to write.
+        path : str
+            Destination path.
+        **options : Any
+            Backend-specific options.
+        """
         ...
 
 
@@ -58,6 +101,16 @@ def register_backend(backend: Type[TrxBackend]) -> Type[TrxBackend]:
 
     Backends are consulted in registration order, so the default memmap
     backend, registered first, keeps precedence for ``.trx`` files.
+
+    Parameters
+    ----------
+    backend : type
+        The backend class to register.
+
+    Returns
+    -------
+    type
+        The same backend class, unchanged.
     """
     if backend not in _REGISTRY:
         _REGISTRY.append(backend)
@@ -65,12 +118,28 @@ def register_backend(backend: Type[TrxBackend]) -> Type[TrxBackend]:
 
 
 def registered_backends() -> List[Type[TrxBackend]]:
-    """Return the registered backends in precedence order."""
+    """Return the registered backends in precedence order.
+
+    Returns
+    -------
+    list of type
+        Registered backend classes, highest precedence first.
+    """
     return list(_REGISTRY)
 
 
 def backend_for_loading(path: str) -> Type[TrxBackend]:
     """Return the first registered backend whose :meth:`can_load` accepts ``path``.
+
+    Parameters
+    ----------
+    path : str
+        Path of the file or folder to read.
+
+    Returns
+    -------
+    type
+        The matching backend class.
 
     Raises
     ------
@@ -85,6 +154,16 @@ def backend_for_loading(path: str) -> Type[TrxBackend]:
 
 def backend_for_saving(path: str) -> Type[TrxBackend]:
     """Return the first registered backend whose :meth:`can_save` accepts ``path``.
+
+    Parameters
+    ----------
+    path : str
+        Destination path.
+
+    Returns
+    -------
+    type
+        The matching backend class.
 
     Raises
     ------

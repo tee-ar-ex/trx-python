@@ -359,6 +359,16 @@ def load_from_zip(filename: str) -> Type["TrxFile"]:
     """Load a TrxFile from a single (uncompressed) zipfile.
 
     Kept for backward compatibility; see :mod:`trx.backends.memmap`.
+
+    Parameters
+    ----------
+    filename : str
+        Path of the zipped TrxFile.
+
+    Returns
+    -------
+    TrxFile
+        The loaded tractogram.
     """
     return _memmap_backend.load_from_zip(filename)
 
@@ -367,6 +377,16 @@ def load_from_directory(directory: str) -> Type["TrxFile"]:
     """Load a TrxFile from a folder containing memmaps.
 
     Kept for backward compatibility; see :mod:`trx.backends.memmap`.
+
+    Parameters
+    ----------
+    directory : str
+        Path of the folder holding the TrxFile memmaps.
+
+    Returns
+    -------
+    TrxFile
+        The loaded tractogram.
     """
     return _memmap_backend.load_from_directory(directory)
 
@@ -744,6 +764,15 @@ def zip_from_folder(
     """Zip on-disk memmaps into a single file.
 
     Kept for backward compatibility; see :mod:`trx.backends.memmap`.
+
+    Parameters
+    ----------
+    directory : str
+        Folder holding the memmaps to zip.
+    filename : str
+        Path of the zip file to create.
+    compression_standard : Any, optional
+        Zip compression constant. Default is zipfile.ZIP_STORED.
     """
     _memmap_backend.zip_from_folder(directory, filename, compression_standard)
 
@@ -1249,6 +1278,22 @@ class TrxFile:
 
         Kept for backward compatibility; the implementation lives in
         :func:`trx.backends.memmap.create_trx_from_pointer`.
+
+        Parameters
+        ----------
+        header : dict
+            The TrxFile header.
+        dict_pointer_size : dict
+            Mapping of file names to their pointer and size information.
+        root_zip : str, optional
+            Path of the zip file the data comes from.
+        root : str, optional
+            Path of the folder the data comes from.
+
+        Returns
+        -------
+        TrxFile
+            The reconstructed tractogram.
         """
         return _memmap_backend.create_trx_from_pointer(
             header, dict_pointer_size, root_zip=root_zip, root=root

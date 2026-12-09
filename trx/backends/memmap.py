@@ -32,14 +32,31 @@ _ZIP_LOCAL_HEADER_SIGNATURE = b"PK\x03\x04"
 
 
 def _core():
-    """Import :mod:`trx.trx_file_memmap` lazily to avoid a circular import."""
+    """Import :mod:`trx.trx_file_memmap` lazily to avoid a circular import.
+
+    Returns
+    -------
+    module
+        The :mod:`trx.trx_file_memmap` module.
+    """
     from trx import trx_file_memmap
 
     return trx_file_memmap
 
 
 def _read_header(fobj) -> dict:
-    """Parse ``header.json`` into the dict shape ``TrxFile`` expects."""
+    """Parse ``header.json`` into the dict shape ``TrxFile`` expects.
+
+    Parameters
+    ----------
+    fobj : file object
+        Open file holding the JSON header.
+
+    Returns
+    -------
+    dict
+        Header with ``VOXEL_TO_RASMM`` and ``DIMENSIONS`` as numpy arrays.
+    """
     header = json.load(fobj)
     header["VOXEL_TO_RASMM"] = np.reshape(header["VOXEL_TO_RASMM"], (4, 4)).astype(
         np.float32
@@ -335,7 +352,18 @@ class MemmapBackend:
 
     @classmethod
     def can_load(cls, path: str) -> bool:
-        """A regular file (zip) or a directory holding ``header.json``."""
+        """Return True for a zip file or a directory holding ``header.json``.
+
+        Parameters
+        ----------
+        path : str
+            Path of the file or folder to check.
+
+        Returns
+        -------
+        bool
+            Whether ``path`` is a readable TRX container.
+        """
         if os.path.isfile(path):
             return zipfile.is_zipfile(path)
         if os.path.isdir(path):
@@ -344,7 +372,18 @@ class MemmapBackend:
 
     @classmethod
     def can_save(cls, path: str) -> bool:
-        """``.trx``, ``.zip`` or an extension-less folder path."""
+        """Return True for ``.trx``, ``.zip`` or an extension-less folder path.
+
+        Parameters
+        ----------
+        path : str
+            Destination path to check.
+
+        Returns
+        -------
+        bool
+            Whether ``path`` has a supported extension.
+        """
         _, ext = os.path.splitext(path)
         return ext.lower() in [".zip", ".trx", ""]
 
@@ -354,6 +393,16 @@ class MemmapBackend:
 
         A deflated zip is extracted to a temporary directory first; the
         returned object keeps a handle to it, so call ``close()`` when done.
+
+        Parameters
+        ----------
+        path : str
+            Path of a zip file or a folder.
+
+        Returns
+        -------
+        TrxFile
+            The loaded tractogram.
         """
         if os.path.isfile(path):
             was_compressed = False
@@ -383,7 +432,19 @@ class MemmapBackend:
     def save(
         cls, tgm, path: str, compression_standard: Any = zipfile.ZIP_STORED, **_: Any
     ) -> None:
-        """Write ``tgm`` as a zip (``.trx``/``.zip``) or as a plain folder."""
+        """Write ``tgm`` as a zip (``.trx``/``.zip``) or as a plain folder.
+
+        Parameters
+        ----------
+        tgm : TrxFile
+            The tractogram to write.
+        path : str
+            Destination path.
+        compression_standard : Any, optional
+            Zip compression constant. Default is zipfile.ZIP_STORED.
+        **_ : Any
+            Ignored extra options.
+        """
         _, ext = os.path.splitext(path)
         if ext.lower() not in [".zip", ".trx", ""]:
             raise ValueError("Unsupported extension.")
