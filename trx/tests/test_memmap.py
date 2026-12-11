@@ -87,6 +87,13 @@ def test_compute_lengths(offsets, nb_vertices, expected):
     assert np.array_equal(lengths, expected)
 
 
+def test_append_last_offsets_keeps_uint64_precision():
+    offsets = np.array([0, 2**53 + 1], dtype=np.uint64)
+    result = tmm._append_last_offsets(offsets, 2**53 + 3)
+    assert result.dtype == np.uint64
+    assert result[-1] == 2**53 + 3
+
+
 @pytest.mark.parametrize(
     "ext,expected",
     [
