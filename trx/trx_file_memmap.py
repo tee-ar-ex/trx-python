@@ -126,7 +126,9 @@ def _append_last_offsets(nib_offsets: np.ndarray, nb_vertices: int) -> np.ndarra
 
     if not is_sorted(nib_offsets):
         raise ValueError("Offsets must be sorted values.")
-    return np.append(nib_offsets, nb_vertices).astype(nib_offsets.dtype)
+    return np.concatenate(
+        (nib_offsets, np.asarray([nb_vertices], dtype=nib_offsets.dtype))
+    )
 
 
 def _generate_filename_from_data(arr: np.ndarray, filename: str) -> str:
