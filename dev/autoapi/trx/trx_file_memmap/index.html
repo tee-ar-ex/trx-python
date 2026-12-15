@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>trx.trx_file_memmap &#8212; trx-python 0.7.dev4 documentation</title>
+    <title>trx.trx_file_memmap &#8212; trx-python 0.7.dev6 documentation</title>
   
   
   
@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
@@ -35,22 +35,22 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=c78af7dc"></script>
+    <script src="../../../_static/documentation_options.js?v=540af9af"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'autoapi/trx/trx_file_memmap/index';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tee-ar-ex.github.io/trx-python/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.7.dev4" />
+  <meta name="docsearch:version" content="0.7.dev6" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -112,7 +112,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -136,8 +136,8 @@
       
     
     
-    <img src="../../../_static/trx_logo.png" class="logo__image only-light" alt="trx-python 0.7.dev4 documentation - Home"/>
-    <img src="../../../_static/trx_logo.png" class="logo__image only-dark pst-js-only" alt="trx-python 0.7.dev4 documentation - Home"/>
+    <img src="../../../_static/trx_logo.png" class="logo__image only-light" alt="trx-python 0.7.dev6 documentation - Home"/>
+    <img src="../../../_static/trx_logo.png" class="logo__image only-dark pst-js-only" alt="trx-python 0.7.dev6 documentation - Home"/>
   
   
 </a></div>
@@ -229,14 +229,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -271,7 +271,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -285,7 +285,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -349,14 +349,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -444,7 +444,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -499,73 +499,73 @@
 <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._get_dtype_little_endian" title="trx.trx_file_memmap._get_dtype_little_endian"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_get_dtype_little_endian</span></code></a>(→ numpy.dtype)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._get_dtype_little_endian" title="trx.trx_file_memmap._get_dtype_little_endian"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_get_dtype_little_endian</span></code></a>(dtype) → numpy.dtype</p></td>
 <td><p>Convert a dtype to its little-endian equivalent.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._ensure_little_endian" title="trx.trx_file_memmap._ensure_little_endian"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_ensure_little_endian</span></code></a>(→ numpy.ndarray)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._ensure_little_endian" title="trx.trx_file_memmap._ensure_little_endian"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_ensure_little_endian</span></code></a>(arr) → numpy.ndarray</p></td>
 <td><p>Ensure array data is in little-endian byte order for writing.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._append_last_offsets" title="trx.trx_file_memmap._append_last_offsets"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_append_last_offsets</span></code></a>(→ numpy.ndarray)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._append_last_offsets" title="trx.trx_file_memmap._append_last_offsets"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_append_last_offsets</span></code></a>(nib_offsets, nb_vertices) → numpy.ndarray</p></td>
 <td><p>Append the last element of offsets from header information.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._generate_filename_from_data" title="trx.trx_file_memmap._generate_filename_from_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_generate_filename_from_data</span></code></a>(→ str)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._generate_filename_from_data" title="trx.trx_file_memmap._generate_filename_from_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_generate_filename_from_data</span></code></a>(arr, filename) → str</p></td>
 <td><p>Determine the data type from array data and generate the appropriate filename.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._split_ext_with_dimensionality" title="trx.trx_file_memmap._split_ext_with_dimensionality"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_split_ext_with_dimensionality</span></code></a>(→ Tuple[str, int, str])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._split_ext_with_dimensionality" title="trx.trx_file_memmap._split_ext_with_dimensionality"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_split_ext_with_dimensionality</span></code></a>(filename) → Tuple[str, int, str]</p></td>
 <td><p>Take a filename and split it into its components.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._compute_lengths" title="trx.trx_file_memmap._compute_lengths"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_compute_lengths</span></code></a>(→ numpy.ndarray)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._compute_lengths" title="trx.trx_file_memmap._compute_lengths"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_compute_lengths</span></code></a>(offsets) → numpy.ndarray</p></td>
 <td><p>Compute lengths from offsets.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._is_dtype_valid" title="trx.trx_file_memmap._is_dtype_valid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_is_dtype_valid</span></code></a>(→ bool)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._is_dtype_valid" title="trx.trx_file_memmap._is_dtype_valid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_is_dtype_valid</span></code></a>(ext) → bool</p></td>
 <td><p>Verify that filename extension is a valid datatype.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._dichotomic_search" title="trx.trx_file_memmap._dichotomic_search"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_dichotomic_search</span></code></a>(→ int)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._dichotomic_search" title="trx.trx_file_memmap._dichotomic_search"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_dichotomic_search</span></code></a>(x[, l_bound, r_bound]) → int</p></td>
 <td><p>Find where data of a contiguous array is actually ending.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._create_memmap" title="trx.trx_file_memmap._create_memmap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_create_memmap</span></code></a>(, dtype, offset, order)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._create_memmap" title="trx.trx_file_memmap._create_memmap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_create_memmap</span></code></a>(filename[, mode, shape, dtype, offset, ...]) → numpy.ndarray</p></td>
 <td><p>Wrap memmap creation to support empty arrays.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap.load" title="trx.trx_file_memmap.load"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load</span></code></a>(→ Type[TrxFile])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap.load" title="trx.trx_file_memmap.load"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load</span></code></a>(input_obj[, check_dpg]) → Type[TrxFile]</p></td>
 <td><p>Load a TrxFile (compressed or not).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap.load_from_zip" title="trx.trx_file_memmap.load_from_zip"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_from_zip</span></code></a>(→ Type[TrxFile])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap.load_from_zip" title="trx.trx_file_memmap.load_from_zip"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_from_zip</span></code></a>(filename) → Type[TrxFile]</p></td>
 <td><p>Load a TrxFile from a single zipfile.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap.load_from_directory" title="trx.trx_file_memmap.load_from_directory"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_from_directory</span></code></a>(→ Type[TrxFile])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap.load_from_directory" title="trx.trx_file_memmap.load_from_directory"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_from_directory</span></code></a>(directory) → Type[TrxFile]</p></td>
 <td><p>Load a TrxFile from a folder containing memmaps.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._filter_empty_trx_files" title="trx.trx_file_memmap._filter_empty_trx_files"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_filter_empty_trx_files</span></code></a>(→ List[TrxFile])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._filter_empty_trx_files" title="trx.trx_file_memmap._filter_empty_trx_files"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_filter_empty_trx_files</span></code></a>(trx_list) → List[TrxFile]</p></td>
 <td><p>Remove empty TrxFiles from the list.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._get_all_data_keys" title="trx.trx_file_memmap._get_all_data_keys"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_get_all_data_keys</span></code></a>(→ Tuple[set, set])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._get_all_data_keys" title="trx.trx_file_memmap._get_all_data_keys"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_get_all_data_keys</span></code></a>(trx_list) → Tuple[set, set]</p></td>
 <td><p>Get all dps and dpv keys from the TrxFile list.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._check_space_attributes" title="trx.trx_file_memmap._check_space_attributes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_check_space_attributes</span></code></a>(→ None)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._check_space_attributes" title="trx.trx_file_memmap._check_space_attributes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_check_space_attributes</span></code></a>(trx_list) → None</p></td>
 <td><p>Verify that space attributes are consistent across TrxFiles.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._verify_dpv_coherence" title="trx.trx_file_memmap._verify_dpv_coherence"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_verify_dpv_coherence</span></code></a>(→ None)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._verify_dpv_coherence" title="trx.trx_file_memmap._verify_dpv_coherence"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_verify_dpv_coherence</span></code></a>(trx_list, all_dpv, ref_trx, ...) → None</p></td>
 <td><p>Verify dpv coherence across TrxFiles.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._verify_dps_coherence" title="trx.trx_file_memmap._verify_dps_coherence"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_verify_dps_coherence</span></code></a>(→ None)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._verify_dps_coherence" title="trx.trx_file_memmap._verify_dps_coherence"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_verify_dps_coherence</span></code></a>(trx_list, all_dps, ref_trx, ...) → None</p></td>
 <td><p>Verify dps coherence across TrxFiles.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._compute_groups_info" title="trx.trx_file_memmap._compute_groups_info"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_compute_groups_info</span></code></a>(→ Tuple[dict, dict])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._compute_groups_info" title="trx.trx_file_memmap._compute_groups_info"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_compute_groups_info</span></code></a>(trx_list) → Tuple[dict, dict]</p></td>
 <td><p>Compute group length and dtype information.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._create_new_trx_for_concatenation" title="trx.trx_file_memmap._create_new_trx_for_concatenation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_create_new_trx_for_concatenation</span></code></a>(→ TrxFile)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._create_new_trx_for_concatenation" title="trx.trx_file_memmap._create_new_trx_for_concatenation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_create_new_trx_for_concatenation</span></code></a>(trx_list, ref_trx, ...) → TrxFile</p></td>
 <td><p>Create a new TrxFile for concatenation.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._setup_groups_for_concatenation" title="trx.trx_file_memmap._setup_groups_for_concatenation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_setup_groups_for_concatenation</span></code></a>(→ None)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._setup_groups_for_concatenation" title="trx.trx_file_memmap._setup_groups_for_concatenation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_setup_groups_for_concatenation</span></code></a>(new_trx, trx_list, ...) → None</p></td>
 <td><p>Setup groups in the new TrxFile for concatenation.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap.concatenate" title="trx.trx_file_memmap.concatenate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">concatenate</span></code></a>(→ TrxFile)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap.concatenate" title="trx.trx_file_memmap.concatenate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">concatenate</span></code></a>(trx_list[, delete_dpv, delete_dps, ...]) → TrxFile</p></td>
 <td><p>Concatenate multiple TrxFile together, with support for preallocation.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap.save" title="trx.trx_file_memmap.save"><code class="xref py py-obj docutils literal notranslate"><span class="pre">save</span></code></a>(→ None)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap.save" title="trx.trx_file_memmap.save"><code class="xref py py-obj docutils literal notranslate"><span class="pre">save</span></code></a>(tgm, filename[, compression_standard]) → None</p></td>
 <td><p>Save a TrxFile (compressed or not).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap.zip_from_folder" title="trx.trx_file_memmap.zip_from_folder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">zip_from_folder</span></code></a>(→ None)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap.zip_from_folder" title="trx.trx_file_memmap.zip_from_folder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">zip_from_folder</span></code></a>(directory, filename[, ...]) → None</p></td>
 <td><p>Zip on-disk memmaps into a single file.</p></td>
 </tr>
 </tbody>
@@ -1611,7 +1611,7 @@ Default is False.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -1710,8 +1710,8 @@ Default is False.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1731,7 +1731,7 @@ Default is False.</p>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
   </p>
 </div>
       
@@ -1744,7 +1744,7 @@ Default is False.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>
