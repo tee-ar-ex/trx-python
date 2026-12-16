@@ -185,13 +185,13 @@ def convert_tractogram(  # noqa: C901
                 )
         save_tractogram(sft, out_tractogram, bbox_valid_check=False)
     else:
-        tgm = tmm.TrxFile.from_sft(sft)
-        if tgm.streamlines._data.dtype.name != pos_dtype:
-            tgm.streamlines._data = tgm.streamlines._data.astype(pos_dtype)
-        if tgm.streamlines._offsets.dtype.name != offsets_dtype:
-            tgm.streamlines._offsets = tgm.streamlines._offsets.astype(offsets_dtype)
-        tmm.save(tgm, out_tractogram)
-        tgm.close()
+        tgm = tmm.TrxFile.from_sft(
+            sft, dtype_dict={"positions": pos_dtype, "offsets": offsets_dtype}
+        )
+        try:
+            tmm.save(tgm, out_tractogram)
+        finally:
+            tgm.close()
 
 
 def tractogram_simple_compare(in_tractograms, reference):
