@@ -77,7 +77,7 @@ Module Contents
 
    :Parameters:
 
-       **filepath** : str
+       **filepath** : str or Path
            Path to the tractogram file (.trk, .tck, .fib, .vtk, .dpy).
 
        **reference** : str or nibabel.Nifti1Image, optional
@@ -164,7 +164,7 @@ Module Contents
            Tractogram to persist. Non-TRX inputs are converted to StatefulTractogram
            before saving to non-TRX formats.
 
-       **tractogram_filename** : str
+       **tractogram_filename** : str or Path
            Destination file name. ``.trx`` will be saved using the TRX writer; all
            other extensions are handled by ``dipy.save_tractogram``.
 

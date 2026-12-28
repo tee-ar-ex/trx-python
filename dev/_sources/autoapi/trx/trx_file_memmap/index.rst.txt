@@ -17,6 +17,11 @@ Attributes
 .. autoapisummary::
 
    trx.trx_file_memmap.dipy_available
+   trx.trx_file_memmap.ROOT
+   trx.trx_file_memmap.DPV
+   trx.trx_file_memmap.DPS
+   trx.trx_file_memmap.GROUPS
+   trx.trx_file_memmap.DPG
 
 
 Classes
@@ -36,6 +41,7 @@ Functions
    trx.trx_file_memmap._ensure_little_endian
    trx.trx_file_memmap._append_last_offsets
    trx.trx_file_memmap._generate_filename_from_data
+   trx.trx_file_memmap._get_last_ext
    trx.trx_file_memmap._split_ext_with_dimensionality
    trx.trx_file_memmap._compute_lengths
    trx.trx_file_memmap._is_dtype_valid
@@ -63,6 +69,16 @@ Module Contents
 .. py:data:: dipy_available
    :value: True
 
+
+.. py:data:: ROOT
+
+.. py:data:: DPV
+
+.. py:data:: DPS
+
+.. py:data:: GROUPS
+
+.. py:data:: DPG
 
 .. py:function:: _get_dtype_little_endian(dtype: Union[numpy.dtype, str, type]) -> numpy.dtype
 
@@ -166,7 +182,7 @@ Module Contents
    ..
        !! processed by numpydoc !!
 
-.. py:function:: _generate_filename_from_data(arr: numpy.ndarray, filename: str) -> str
+.. py:function:: _generate_filename_from_data(arr: numpy.ndarray, filename: str | pathlib.Path) -> str
 
    
    Determine the data type from array data and generate the appropriate filename.
@@ -177,14 +193,14 @@ Module Contents
        **arr** : np.ndarray
            A NumPy array (1-2D, otherwise ValueError raised).
 
-       **filename** : str
+       **filename** : str or Path
            The original filename.
 
 
 
    :Returns:
 
-       str
+       Path
            An updated filename with appropriate extension.
 
 
@@ -200,7 +216,39 @@ Module Contents
    ..
        !! processed by numpydoc !!
 
-.. py:function:: _split_ext_with_dimensionality(filename: str) -> Tuple[str, int, str]
+.. py:function:: _get_last_ext(filename: pathlib.Path) -> str
+
+   
+   Return the last dot-segment as the extension.
+
+   Handles dimensionality-encoded filenames like 'positions.3.float32'.
+
+   :Parameters:
+
+       **filename** : Path
+           Input filename.
+
+
+
+   :Returns:
+
+       str
+           Last extension.
+
+
+
+
+
+
+
+
+
+
+
+   ..
+       !! processed by numpydoc !!
+
+.. py:function:: _split_ext_with_dimensionality(filename: str | pathlib.Path) -> Tuple[str, int, str]
 
    
    Take a filename and split it into its components.
@@ -208,7 +256,7 @@ Module Contents
 
    :Parameters:
 
-       **filename** : str
+       **filename** : str or Path
            Input filename.
 
 
@@ -330,7 +378,7 @@ Module Contents
    ..
        !! processed by numpydoc !!
 
-.. py:function:: _create_memmap(filename: str, mode: str = 'r', shape: Tuple = (1, ), dtype: numpy.dtype = np.float32, offset: int = 0, order: str = 'C') -> numpy.ndarray
+.. py:function:: _create_memmap(filename: str | pathlib.Path, mode: str = 'r', shape: Tuple = (1, ), dtype: numpy.dtype = np.float32, offset: int = 0, order: str = 'C') -> numpy.ndarray
 
    
    Wrap memmap creation to support empty arrays.
@@ -338,7 +386,7 @@ Module Contents
 
    :Parameters:
 
-       **filename** : str
+       **filename** : str or Path
            Filename where the empty memmap should be created.
 
        **mode** : str, optional
@@ -376,7 +424,7 @@ Module Contents
    ..
        !! processed by numpydoc !!
 
-.. py:function:: load(input_obj: str, check_dpg: bool = True) -> Type[TrxFile]
+.. py:function:: load(input_obj: str | pathlib.Path, check_dpg: bool = True) -> Type[TrxFile]
 
    
    Load a TrxFile (compressed or not).
@@ -384,7 +432,7 @@ Module Contents
 
    :Parameters:
 
-       **input_obj** : str
+       **input_obj** : str | Path
            A directory name or filepath to the TRX data.
 
        **check_dpg** : bool, optional
@@ -410,7 +458,7 @@ Module Contents
    ..
        !! processed by numpydoc !!
 
-.. py:function:: load_from_zip(filename: str) -> Type[TrxFile]
+.. py:function:: load_from_zip(filename: str | pathlib.Path) -> Type[TrxFile]
 
    
    Load a TrxFile from a single zipfile.
@@ -419,7 +467,7 @@ Module Contents
 
    :Parameters:
 
-       **filename** : str
+       **filename** : str or Path
            Path of the zipped TrxFile.
 
 
@@ -442,7 +490,7 @@ Module Contents
    ..
        !! processed by numpydoc !!
 
-.. py:function:: load_from_directory(directory: str) -> Type[TrxFile]
+.. py:function:: load_from_directory(directory: str | pathlib.Path) -> Type[TrxFile]
 
    
    Load a TrxFile from a folder containing memmaps.
@@ -450,7 +498,7 @@ Module Contents
 
    :Parameters:
 
-       **directory** : str
+       **directory** : str or Path
            Path of the directory containing TRX data.
 
 
@@ -822,7 +870,7 @@ Module Contents
        **tgm** : TrxFile
            The TrxFile to save.
 
-       **filename** : str
+       **filename** : str or Path
            The path to save the TrxFile to.
 
        **compression_standard** : int, optional
@@ -845,7 +893,7 @@ Module Contents
    ..
        !! processed by numpydoc !!
 
-.. py:function:: zip_from_folder(directory: str, filename: str, compression_standard: Any = zipfile.ZIP_STORED) -> None
+.. py:function:: zip_from_folder(directory: str | pathlib.Path, filename: str | pathlib.Path, compression_standard: Any = zipfile.ZIP_STORED) -> None
 
    
    Zip on-disk memmaps into a single file.
@@ -879,7 +927,7 @@ Module Contents
    ..
        !! processed by numpydoc !!
 
-.. py:class:: TrxFile(nb_vertices: Optional[int] = None, nb_streamlines: Optional[int] = None, init_as: Optional[Type[TrxFile]] = None, reference: Union[str, dict, Type[nibabel.nifti1.Nifti1Image], Type[nibabel.streamlines.trk.TrkFile], Type[nibabel.nifti1.Nifti1Header], None] = None)
+.. py:class:: TrxFile(nb_vertices: Optional[int] = None, nb_streamlines: Optional[int] = None, init_as: Optional[Type[TrxFile]] = None, reference: Union[str, pathlib.Path, dict, Type[nibabel.nifti1.Nifti1Image], Type[nibabel.streamlines.trk.TrkFile], Type[nibabel.nifti1.Nifti1Header], None] = None)
 
    
    Core class of the TrxFile.
@@ -1189,7 +1237,7 @@ Module Contents
           !! processed by numpydoc !!
 
 
-   .. py:method:: _create_trx_from_pointer(dict_pointer_size: dict, root_zip: Optional[str] = None, root: Optional[str] = None) -> Type[TrxFile]
+   .. py:method:: _create_trx_from_pointer(dict_pointer_size: dict, root_zip: str | pathlib.Path | None = None, root: str | pathlib.Path | None = None) -> Type[TrxFile]
 
       
       Create a TrxFile after reading the structure of a zip/folder.
@@ -1204,10 +1252,10 @@ Module Contents
               A dictionary containing the filenames of all the files within the
               TrxFile disk file/folder.
 
-          **root_zip** : str, optional
+          **root_zip** : str or Path, optional
               The path of the ZipFile pointer.
 
-          **root** : str, optional
+          **root** : str or Path, optional
               The dirname of the ZipFile pointer.
 
 

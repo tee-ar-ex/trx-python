@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>trx.trx_file_memmap &#8212; trx-python 0.7.dev6 documentation</title>
+    <title>trx.trx_file_memmap &#8212; trx-python 0.7.dev8 documentation</title>
   
   
   
@@ -25,9 +25,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
@@ -37,20 +37,20 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../../../_static/documentation_options.js?v=540af9af"></script>
+    <script src="../../../_static/documentation_options.js?v=1868de74"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'autoapi/trx/trx_file_memmap/index';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tee-ar-ex.github.io/trx-python/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.7.dev6" />
+  <meta name="docsearch:version" content="0.7.dev8" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -86,7 +86,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../../../search.html"
@@ -101,7 +102,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -136,8 +137,8 @@
       
     
     
-    <img src="../../../_static/trx_logo.png" class="logo__image only-light" alt="trx-python 0.7.dev6 documentation - Home"/>
-    <img src="../../../_static/trx_logo.png" class="logo__image only-dark pst-js-only" alt="trx-python 0.7.dev6 documentation - Home"/>
+    <img src="../../../_static/trx_logo.png" class="logo__image only-light" alt="trx-python 0.7.dev8 documentation - Home"/>
+    <img src="../../../_static/trx_logo.png" class="logo__image only-dark pst-js-only" alt="trx-python 0.7.dev8 documentation - Home"/>
   
   
 </a></div>
@@ -150,15 +151,15 @@
     data-bs-toggle="dropdown"
     aria-haspopup="listbox"
     aria-controls="pst-version-switcher-list-2"
-    aria-label="Version switcher list"
+    aria-label="Documentation version: Choose version"
   >
-    Choose version  <!-- this text may get changed later by javascript -->
+    Choose version  <!-- this text may get changed later by JavaScript -->
     <span class="caret"></span>
   </button>
   <div id="pst-version-switcher-list-2"
     class="version-switcher__menu dropdown-menu list-group-flush py-0"
     role="listbox" aria-labelledby="pst-version-switcher-button-2">
-    <!-- dropdown will be populated by javascript on page load -->
+    <!-- dropdown will be populated by JavaScript on page load -->
   </div>
 </div></div>
     
@@ -217,10 +218,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -262,10 +263,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -480,6 +481,21 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap.dipy_available" title="trx.trx_file_memmap.dipy_available"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dipy_available</span></code></a></p></td>
 <td><p></p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap.ROOT" title="trx.trx_file_memmap.ROOT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ROOT</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap.DPV" title="trx.trx_file_memmap.DPV"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DPV</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap.DPS" title="trx.trx_file_memmap.DPS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DPS</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap.GROUPS" title="trx.trx_file_memmap.GROUPS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GROUPS</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap.DPG" title="trx.trx_file_memmap.DPG"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DPG</span></code></a></p></td>
+<td><p></p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -511,61 +527,64 @@
 <tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._generate_filename_from_data" title="trx.trx_file_memmap._generate_filename_from_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_generate_filename_from_data</span></code></a>(arr, filename) → str</p></td>
 <td><p>Determine the data type from array data and generate the appropriate filename.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._split_ext_with_dimensionality" title="trx.trx_file_memmap._split_ext_with_dimensionality"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_split_ext_with_dimensionality</span></code></a>(filename) → Tuple[str, int, str]</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._get_last_ext" title="trx.trx_file_memmap._get_last_ext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_get_last_ext</span></code></a>(filename) → str</p></td>
+<td><p>Return the last dot-segment as the extension.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._split_ext_with_dimensionality" title="trx.trx_file_memmap._split_ext_with_dimensionality"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_split_ext_with_dimensionality</span></code></a>(filename) → Tuple[str, int, str]</p></td>
 <td><p>Take a filename and split it into its components.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._compute_lengths" title="trx.trx_file_memmap._compute_lengths"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_compute_lengths</span></code></a>(offsets) → numpy.ndarray</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._compute_lengths" title="trx.trx_file_memmap._compute_lengths"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_compute_lengths</span></code></a>(offsets) → numpy.ndarray</p></td>
 <td><p>Compute lengths from offsets.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._is_dtype_valid" title="trx.trx_file_memmap._is_dtype_valid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_is_dtype_valid</span></code></a>(ext) → bool</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._is_dtype_valid" title="trx.trx_file_memmap._is_dtype_valid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_is_dtype_valid</span></code></a>(ext) → bool</p></td>
 <td><p>Verify that filename extension is a valid datatype.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._dichotomic_search" title="trx.trx_file_memmap._dichotomic_search"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_dichotomic_search</span></code></a>(x[, l_bound, r_bound]) → int</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._dichotomic_search" title="trx.trx_file_memmap._dichotomic_search"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_dichotomic_search</span></code></a>(x[, l_bound, r_bound]) → int</p></td>
 <td><p>Find where data of a contiguous array is actually ending.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._create_memmap" title="trx.trx_file_memmap._create_memmap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_create_memmap</span></code></a>(filename[, mode, shape, dtype, offset, ...]) → numpy.ndarray</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._create_memmap" title="trx.trx_file_memmap._create_memmap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_create_memmap</span></code></a>(filename[, mode, shape, dtype, offset, ...]) → numpy.ndarray</p></td>
 <td><p>Wrap memmap creation to support empty arrays.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap.load" title="trx.trx_file_memmap.load"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load</span></code></a>(input_obj[, check_dpg]) → Type[TrxFile]</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap.load" title="trx.trx_file_memmap.load"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load</span></code></a>(input_obj[, check_dpg]) → Type[TrxFile]</p></td>
 <td><p>Load a TrxFile (compressed or not).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap.load_from_zip" title="trx.trx_file_memmap.load_from_zip"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_from_zip</span></code></a>(filename) → Type[TrxFile]</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap.load_from_zip" title="trx.trx_file_memmap.load_from_zip"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_from_zip</span></code></a>(filename) → Type[TrxFile]</p></td>
 <td><p>Load a TrxFile from a single zipfile.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap.load_from_directory" title="trx.trx_file_memmap.load_from_directory"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_from_directory</span></code></a>(directory) → Type[TrxFile]</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap.load_from_directory" title="trx.trx_file_memmap.load_from_directory"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_from_directory</span></code></a>(directory) → Type[TrxFile]</p></td>
 <td><p>Load a TrxFile from a folder containing memmaps.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._filter_empty_trx_files" title="trx.trx_file_memmap._filter_empty_trx_files"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_filter_empty_trx_files</span></code></a>(trx_list) → List[TrxFile]</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._filter_empty_trx_files" title="trx.trx_file_memmap._filter_empty_trx_files"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_filter_empty_trx_files</span></code></a>(trx_list) → List[TrxFile]</p></td>
 <td><p>Remove empty TrxFiles from the list.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._get_all_data_keys" title="trx.trx_file_memmap._get_all_data_keys"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_get_all_data_keys</span></code></a>(trx_list) → Tuple[set, set]</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._get_all_data_keys" title="trx.trx_file_memmap._get_all_data_keys"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_get_all_data_keys</span></code></a>(trx_list) → Tuple[set, set]</p></td>
 <td><p>Get all dps and dpv keys from the TrxFile list.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._check_space_attributes" title="trx.trx_file_memmap._check_space_attributes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_check_space_attributes</span></code></a>(trx_list) → None</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._check_space_attributes" title="trx.trx_file_memmap._check_space_attributes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_check_space_attributes</span></code></a>(trx_list) → None</p></td>
 <td><p>Verify that space attributes are consistent across TrxFiles.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._verify_dpv_coherence" title="trx.trx_file_memmap._verify_dpv_coherence"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_verify_dpv_coherence</span></code></a>(trx_list, all_dpv, ref_trx, ...) → None</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._verify_dpv_coherence" title="trx.trx_file_memmap._verify_dpv_coherence"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_verify_dpv_coherence</span></code></a>(trx_list, all_dpv, ref_trx, ...) → None</p></td>
 <td><p>Verify dpv coherence across TrxFiles.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._verify_dps_coherence" title="trx.trx_file_memmap._verify_dps_coherence"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_verify_dps_coherence</span></code></a>(trx_list, all_dps, ref_trx, ...) → None</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._verify_dps_coherence" title="trx.trx_file_memmap._verify_dps_coherence"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_verify_dps_coherence</span></code></a>(trx_list, all_dps, ref_trx, ...) → None</p></td>
 <td><p>Verify dps coherence across TrxFiles.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._compute_groups_info" title="trx.trx_file_memmap._compute_groups_info"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_compute_groups_info</span></code></a>(trx_list) → Tuple[dict, dict]</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._compute_groups_info" title="trx.trx_file_memmap._compute_groups_info"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_compute_groups_info</span></code></a>(trx_list) → Tuple[dict, dict]</p></td>
 <td><p>Compute group length and dtype information.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._create_new_trx_for_concatenation" title="trx.trx_file_memmap._create_new_trx_for_concatenation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_create_new_trx_for_concatenation</span></code></a>(trx_list, ref_trx, ...) → TrxFile</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._create_new_trx_for_concatenation" title="trx.trx_file_memmap._create_new_trx_for_concatenation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_create_new_trx_for_concatenation</span></code></a>(trx_list, ref_trx, ...) → TrxFile</p></td>
 <td><p>Create a new TrxFile for concatenation.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap._setup_groups_for_concatenation" title="trx.trx_file_memmap._setup_groups_for_concatenation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_setup_groups_for_concatenation</span></code></a>(new_trx, trx_list, ...) → None</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap._setup_groups_for_concatenation" title="trx.trx_file_memmap._setup_groups_for_concatenation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">_setup_groups_for_concatenation</span></code></a>(new_trx, trx_list, ...) → None</p></td>
 <td><p>Setup groups in the new TrxFile for concatenation.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap.concatenate" title="trx.trx_file_memmap.concatenate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">concatenate</span></code></a>(trx_list[, delete_dpv, delete_dps, ...]) → TrxFile</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap.concatenate" title="trx.trx_file_memmap.concatenate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">concatenate</span></code></a>(trx_list[, delete_dpv, delete_dps, ...]) → TrxFile</p></td>
 <td><p>Concatenate multiple TrxFile together, with support for preallocation.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap.save" title="trx.trx_file_memmap.save"><code class="xref py py-obj docutils literal notranslate"><span class="pre">save</span></code></a>(tgm, filename[, compression_standard]) → None</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap.save" title="trx.trx_file_memmap.save"><code class="xref py py-obj docutils literal notranslate"><span class="pre">save</span></code></a>(tgm, filename[, compression_standard]) → None</p></td>
 <td><p>Save a TrxFile (compressed or not).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#trx.trx_file_memmap.zip_from_folder" title="trx.trx_file_memmap.zip_from_folder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">zip_from_folder</span></code></a>(directory, filename[, ...]) → None</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#trx.trx_file_memmap.zip_from_folder" title="trx.trx_file_memmap.zip_from_folder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">zip_from_folder</span></code></a>(directory, filename[, ...]) → None</p></td>
 <td><p>Zip on-disk memmaps into a single file.</p></td>
 </tr>
 </tbody>
@@ -577,6 +596,31 @@
 <dl class="py data">
 <dt class="sig sig-object py" id="trx.trx_file_memmap.dipy_available">
 <span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">dipy_available</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#dipy_available"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap.dipy_available" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="trx.trx_file_memmap.ROOT">
+<span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">ROOT</span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#ROOT"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap.ROOT" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="trx.trx_file_memmap.DPV">
+<span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">DPV</span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#DPV"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap.DPV" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="trx.trx_file_memmap.DPS">
+<span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">DPS</span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#DPS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap.DPS" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="trx.trx_file_memmap.GROUPS">
+<span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">GROUPS</span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#GROUPS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap.GROUPS" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="trx.trx_file_memmap.DPG">
+<span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">DPG</span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#DPG"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap.DPG" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py function">
@@ -649,20 +693,41 @@ streamline (nibabel convention).</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="trx.trx_file_memmap._generate_filename_from_data">
-<span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">_generate_filename_from_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">arr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">numpy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#_generate_filename_from_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap._generate_filename_from_data" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">_generate_filename_from_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">arr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">numpy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#_generate_filename_from_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap._generate_filename_from_data" title="Link to this definition">#</a></dt>
 <dd><p>Determine the data type from array data and generate the appropriate filename.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
 <dt><strong>arr</strong><span class="classifier">np.ndarray</span></dt><dd><p>A NumPy array (1-2D, otherwise ValueError raised).</p>
 </dd>
-<dt><strong>filename</strong><span class="classifier">str</span></dt><dd><p>The original filename.</p>
+<dt><strong>filename</strong><span class="classifier">str or Path</span></dt><dd><p>The original filename.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>str</dt><dd><p>An updated filename with appropriate extension.</p>
+<dt>Path</dt><dd><p>An updated filename with appropriate extension.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="trx.trx_file_memmap._get_last_ext">
+<span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">_get_last_ext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#_get_last_ext"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap._get_last_ext" title="Link to this definition">#</a></dt>
+<dd><p>Return the last dot-segment as the extension.</p>
+<p>Handles dimensionality-encoded filenames like ‘positions.3.float32’.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>filename</strong><span class="classifier">Path</span></dt><dd><p>Input filename.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>str</dt><dd><p>Last extension.</p>
 </dd>
 </dl>
 </dd>
@@ -671,12 +736,12 @@ streamline (nibabel convention).</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="trx.trx_file_memmap._split_ext_with_dimensionality">
-<span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">_split_ext_with_dimensionality</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#_split_ext_with_dimensionality"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap._split_ext_with_dimensionality" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">_split_ext_with_dimensionality</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#_split_ext_with_dimensionality"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap._split_ext_with_dimensionality" title="Link to this definition">#</a></dt>
 <dd><p>Take a filename and split it into its components.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>filename</strong><span class="classifier">str</span></dt><dd><p>Input filename.</p>
+<dt><strong>filename</strong><span class="classifier">str or Path</span></dt><dd><p>Input filename.</p>
 </dd>
 </dl>
 </dd>
@@ -755,12 +820,12 @@ streamline (nibabel convention).</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="trx.trx_file_memmap._create_memmap">
-<span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">_create_memmap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'r'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(1,)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">numpy.dtype</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">np.float32</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'C'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">numpy.ndarray</span></span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#_create_memmap"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap._create_memmap" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">_create_memmap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'r'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(1,)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">numpy.dtype</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">np.float32</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'C'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">numpy.ndarray</span></span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#_create_memmap"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap._create_memmap" title="Link to this definition">#</a></dt>
 <dd><p>Wrap memmap creation to support empty arrays.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>filename</strong><span class="classifier">str</span></dt><dd><p>Filename where the empty memmap should be created.</p>
+<dt><strong>filename</strong><span class="classifier">str or Path</span></dt><dd><p>Filename where the empty memmap should be created.</p>
 </dd>
 <dt><strong>mode</strong><span class="classifier">str, optional</span></dt><dd><p>File open mode (see np.memmap for options). Default is ‘r’.</p>
 </dd>
@@ -785,12 +850,12 @@ streamline (nibabel convention).</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="trx.trx_file_memmap.load">
-<span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_obj</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_dpg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#trx.trx_file_memmap.TrxFile" title="trx.trx_file_memmap.TrxFile"><span class="pre">TrxFile</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#load"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap.load" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_obj</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_dpg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#trx.trx_file_memmap.TrxFile" title="trx.trx_file_memmap.TrxFile"><span class="pre">TrxFile</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#load"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap.load" title="Link to this definition">#</a></dt>
 <dd><p>Load a TrxFile (compressed or not).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>input_obj</strong><span class="classifier">str</span></dt><dd><p>A directory name or filepath to the TRX data.</p>
+<dt><strong>input_obj</strong><span class="classifier">str | Path</span></dt><dd><p>A directory name or filepath to the TRX data.</p>
 </dd>
 <dt><strong>check_dpg</strong><span class="classifier">bool, optional</span></dt><dd><p>Whether to check group metadata. Default is True.</p>
 </dd>
@@ -807,13 +872,13 @@ streamline (nibabel convention).</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="trx.trx_file_memmap.load_from_zip">
-<span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">load_from_zip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#trx.trx_file_memmap.TrxFile" title="trx.trx_file_memmap.TrxFile"><span class="pre">TrxFile</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#load_from_zip"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap.load_from_zip" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">load_from_zip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#trx.trx_file_memmap.TrxFile" title="trx.trx_file_memmap.TrxFile"><span class="pre">TrxFile</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#load_from_zip"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap.load_from_zip" title="Link to this definition">#</a></dt>
 <dd><p>Load a TrxFile from a single zipfile.</p>
 <p>Note: Does not work with compressed zipfiles.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>filename</strong><span class="classifier">str</span></dt><dd><p>Path of the zipped TrxFile.</p>
+<dt><strong>filename</strong><span class="classifier">str or Path</span></dt><dd><p>Path of the zipped TrxFile.</p>
 </dd>
 </dl>
 </dd>
@@ -828,12 +893,12 @@ streamline (nibabel convention).</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="trx.trx_file_memmap.load_from_directory">
-<span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">load_from_directory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">directory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#trx.trx_file_memmap.TrxFile" title="trx.trx_file_memmap.TrxFile"><span class="pre">TrxFile</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#load_from_directory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap.load_from_directory" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">load_from_directory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">directory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#trx.trx_file_memmap.TrxFile" title="trx.trx_file_memmap.TrxFile"><span class="pre">TrxFile</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#load_from_directory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap.load_from_directory" title="Link to this definition">#</a></dt>
 <dd><p>Load a TrxFile from a folder containing memmaps.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>directory</strong><span class="classifier">str</span></dt><dd><p>Path of the directory containing TRX data.</p>
+<dt><strong>directory</strong><span class="classifier">str or Path</span></dt><dd><p>Path of the directory containing TRX data.</p>
 </dd>
 </dl>
 </dd>
@@ -1073,7 +1138,7 @@ Default is False.</p>
 <dd class="field-odd"><dl class="simple">
 <dt><strong>tgm</strong><span class="classifier">TrxFile</span></dt><dd><p>The TrxFile to save.</p>
 </dd>
-<dt><strong>filename</strong><span class="classifier">str</span></dt><dd><p>The path to save the TrxFile to.</p>
+<dt><strong>filename</strong><span class="classifier">str or Path</span></dt><dd><p>The path to save the TrxFile to.</p>
 </dd>
 <dt><strong>compression_standard</strong><span class="classifier">int, optional</span></dt><dd><p>The compression standard to use, as defined by the ZipFile library.
 Default is zipfile.ZIP_STORED.</p>
@@ -1085,7 +1150,7 @@ Default is zipfile.ZIP_STORED.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="trx.trx_file_memmap.zip_from_folder">
-<span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">zip_from_folder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">directory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compression_standard</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">zipfile.ZIP_STORED</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#zip_from_folder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap.zip_from_folder" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">zip_from_folder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">directory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compression_standard</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">zipfile.ZIP_STORED</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#zip_from_folder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap.zip_from_folder" title="Link to this definition">#</a></dt>
 <dd><p>Zip on-disk memmaps into a single file.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1104,7 +1169,7 @@ Default is zipfile.ZIP_STORED.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="trx.trx_file_memmap.TrxFile">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">TrxFile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nb_vertices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nb_streamlines</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_as</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#trx.trx_file_memmap.TrxFile" title="trx.trx_file_memmap.TrxFile"><span class="pre">TrxFile</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reference</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><span class="pre">nibabel.nifti1.Nifti1Image</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><span class="pre">nibabel.streamlines.trk.TrkFile</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><span class="pre">nibabel.nifti1.Nifti1Header</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#TrxFile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap.TrxFile" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">trx.trx_file_memmap.</span></span><span class="sig-name descname"><span class="pre">TrxFile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nb_vertices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nb_streamlines</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_as</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#trx.trx_file_memmap.TrxFile" title="trx.trx_file_memmap.TrxFile"><span class="pre">TrxFile</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reference</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><span class="pre">nibabel.nifti1.Nifti1Image</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><span class="pre">nibabel.streamlines.trk.TrkFile</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><span class="pre">nibabel.nifti1.Nifti1Header</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#TrxFile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap.TrxFile" title="Link to this definition">#</a></dt>
 <dd><p>Core class of the TrxFile.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1277,7 +1342,7 @@ initialized with.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="trx.trx_file_memmap.TrxFile._create_trx_from_pointer">
-<span class="sig-name descname"><span class="pre">_create_trx_from_pointer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dict_pointer_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">root_zip</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#trx.trx_file_memmap.TrxFile" title="trx.trx_file_memmap.TrxFile"><span class="pre">TrxFile</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#TrxFile._create_trx_from_pointer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap.TrxFile._create_trx_from_pointer" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">_create_trx_from_pointer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dict_pointer_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">root_zip</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#trx.trx_file_memmap.TrxFile" title="trx.trx_file_memmap.TrxFile"><span class="pre">TrxFile</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/trx/trx_file_memmap.html#TrxFile._create_trx_from_pointer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#trx.trx_file_memmap.TrxFile._create_trx_from_pointer" title="Link to this definition">#</a></dt>
 <dd><p>Create a TrxFile after reading the structure of a zip/folder.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1287,9 +1352,9 @@ initialized with.</p>
 <dt><strong>dict_pointer_size</strong><span class="classifier">dict</span></dt><dd><p>A dictionary containing the filenames of all the files within the
 TrxFile disk file/folder.</p>
 </dd>
-<dt><strong>root_zip</strong><span class="classifier">str, optional</span></dt><dd><p>The path of the ZipFile pointer.</p>
+<dt><strong>root_zip</strong><span class="classifier">str or Path, optional</span></dt><dd><p>The path of the ZipFile pointer.</p>
 </dd>
-<dt><strong>root</strong><span class="classifier">str, optional</span></dt><dd><p>The dirname of the ZipFile pointer.</p>
+<dt><strong>root</strong><span class="classifier">str or Path, optional</span></dt><dd><p>The dirname of the ZipFile pointer.</p>
 </dd>
 </dl>
 </dd>
@@ -1628,10 +1693,16 @@ Default is False.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-contents">Module Contents</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trx.trx_file_memmap.dipy_available"><code class="docutils literal notranslate"><span class="pre">dipy_available</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trx.trx_file_memmap.ROOT"><code class="docutils literal notranslate"><span class="pre">ROOT</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trx.trx_file_memmap.DPV"><code class="docutils literal notranslate"><span class="pre">DPV</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trx.trx_file_memmap.DPS"><code class="docutils literal notranslate"><span class="pre">DPS</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trx.trx_file_memmap.GROUPS"><code class="docutils literal notranslate"><span class="pre">GROUPS</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trx.trx_file_memmap.DPG"><code class="docutils literal notranslate"><span class="pre">DPG</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trx.trx_file_memmap._get_dtype_little_endian"><code class="docutils literal notranslate"><span class="pre">_get_dtype_little_endian()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trx.trx_file_memmap._ensure_little_endian"><code class="docutils literal notranslate"><span class="pre">_ensure_little_endian()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trx.trx_file_memmap._append_last_offsets"><code class="docutils literal notranslate"><span class="pre">_append_last_offsets()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trx.trx_file_memmap._generate_filename_from_data"><code class="docutils literal notranslate"><span class="pre">_generate_filename_from_data()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trx.trx_file_memmap._get_last_ext"><code class="docutils literal notranslate"><span class="pre">_get_last_ext()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trx.trx_file_memmap._split_ext_with_dimensionality"><code class="docutils literal notranslate"><span class="pre">_split_ext_with_dimensionality()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trx.trx_file_memmap._compute_lengths"><code class="docutils literal notranslate"><span class="pre">_compute_lengths()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trx.trx_file_memmap._is_dtype_valid"><code class="docutils literal notranslate"><span class="pre">_is_dtype_valid()</span></code></a></li>
@@ -1709,9 +1780,9 @@ Default is False.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1744,7 +1815,7 @@ Default is False.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

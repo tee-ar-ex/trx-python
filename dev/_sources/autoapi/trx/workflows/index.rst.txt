@@ -498,7 +498,7 @@ Module Contents
 
    :Parameters:
 
-       **tmp_dir_name** : str
+       **tmp_dir_name** : str | Path
            Base temporary directory.
 
        **subdir_name** : str

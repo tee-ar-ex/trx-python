@@ -82,7 +82,7 @@ Module Contents
 
    :Parameters:
 
-       **filename** : str
+       **filename** : str or Path
            The filename to clean.
 
 
@@ -116,7 +116,7 @@ Module Contents
 
    :Parameters:
 
-       **reference** : str or dict or Nifti1Image or TrkFile or Nifti1Header or TrxFile
+       **reference** : str or Path or dict or Nifti1Image or TrkFile or Nifti1Header or TrxFile
            Reference that provides the spatial attribute.
 
 
@@ -328,7 +328,7 @@ Module Contents
 
    :Parameters:
 
-       **filepath** : str
+       **filepath** : str or Path
            Path to the matrix file.
 
 

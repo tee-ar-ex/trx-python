@@ -46,7 +46,7 @@ some test data.
 .. code-block:: Python
 
 
-    import os
+    from pathlib import Path
     import tempfile
 
     from trx.fetcher import fetch_data, get_home, get_testing_files_dict
@@ -55,7 +55,7 @@ some test data.
     # Download test data
     fetch_data(get_testing_files_dict(), keys="gold_standard.zip")
     trx_home = get_home()
-    trx_path = os.path.join(trx_home, "gold_standard", "gs.trx")
+    trx_path = trx_home / "gold_standard" / "gs.trx"
 
     # Load the TRX file
     tgm = load(trx_path)
@@ -109,7 +109,7 @@ Let's look at what's inside our loaded file.
     VOX_ORDER: RAS
     streamline_count: 13
     vertex_count: 104
-    data_per_vertex keys: ['color_y', 'color_x', 'color_z']
+    data_per_vertex keys: ['color_z', 'color_x', 'color_y']
     data_per_streamline keys: ['random_coord']
     No group keys
     copy_safe: True
@@ -218,7 +218,7 @@ TRX files can contain additional data per vertex (dpv) and per streamline (dps).
 
  .. code-block:: none
 
-    Data per vertex (dpv) keys: ['color_y', 'color_x', 'color_z']
+    Data per vertex (dpv) keys: ['color_z', 'color_x', 'color_y']
     Data per streamline (dps) keys: ['random_coord']
     Groups: []
 
@@ -277,10 +277,10 @@ or uncompressed zip archive, or as a directory.
 
     with tempfile.TemporaryDirectory() as tmpdir:
         # Save as TRX file (zip archive)
-        output_path = os.path.join(tmpdir, "output.trx")
+        output_path = Path(tmpdir) / "output.trx"
         save(tgm, output_path)
         print(f"Saved TRX file to: {output_path}")
-        print(f"File size: {os.path.getsize(output_path)} bytes")
+        print(f"File size: {output_path.stat().st_size} bytes")
 
         # Reload to verify
         reloaded = load(output_path)
@@ -294,7 +294,7 @@ or uncompressed zip archive, or as a directory.
 
  .. code-block:: none
 
-    Saved TRX file to: /tmp/tmp1094ez6c/output.trx
+    Saved TRX file to: /tmp/tmp1eymzwwj/output.trx
     File size: 3881 bytes
     Reloaded TRX has 13 streamlines
 
@@ -354,7 +354,7 @@ making it suitable for large tractography datasets.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.281 seconds)
+   **Total running time of the script:** (0 minutes 0.224 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_read_write_trx.py:

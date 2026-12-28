@@ -53,12 +53,10 @@ Loading a TRX file with groups
 
 Let's load a TRX file that contains group information.
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-55
+.. GENERATED FROM PYTHON SOURCE LINES 37-53
 
 .. code-block:: Python
 
-
-    import os
 
     import numpy as np
 
@@ -68,7 +66,7 @@ Let's load a TRX file that contains group information.
     # Download test data
     fetch_data(get_testing_files_dict(), keys="gold_standard.zip")
     trx_home = get_home()
-    trx_path = os.path.join(trx_home, "gold_standard", "gs.trx")
+    trx_path = trx_home / "gold_standard" / "gs.trx"
 
     # Load the TRX file
     tgm = load(trx_path)
@@ -88,7 +86,7 @@ Let's load a TRX file that contains group information.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-61
+.. GENERATED FROM PYTHON SOURCE LINES 54-59
 
 Accessing groups
 ----------------
@@ -96,7 +94,7 @@ Accessing groups
 Groups are stored as a dictionary where keys are group names and values
 are numpy arrays of streamline indices.
 
-.. GENERATED FROM PYTHON SOURCE LINES 61-67
+.. GENERATED FROM PYTHON SOURCE LINES 59-65
 
 .. code-block:: Python
 
@@ -120,11 +118,11 @@ are numpy arrays of streamline indices.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 68-69
+.. GENERATED FROM PYTHON SOURCE LINES 66-67
 
 Let's examine the groups in more detail:
 
-.. GENERATED FROM PYTHON SOURCE LINES 69-73
+.. GENERATED FROM PYTHON SOURCE LINES 67-71
 
 .. code-block:: Python
 
@@ -139,7 +137,7 @@ Let's examine the groups in more detail:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 74-79
+.. GENERATED FROM PYTHON SOURCE LINES 72-77
 
 Extracting a group
 ------------------
@@ -147,7 +145,7 @@ Extracting a group
 You can extract all streamlines belonging to a specific group using
 the ``get_group()`` method.
 
-.. GENERATED FROM PYTHON SOURCE LINES 79-94
+.. GENERATED FROM PYTHON SOURCE LINES 77-92
 
 .. code-block:: Python
 
@@ -179,7 +177,7 @@ the ``get_group()`` method.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 95-100
+.. GENERATED FROM PYTHON SOURCE LINES 93-98
 
 Using group indices directly
 ----------------------------
@@ -187,7 +185,7 @@ Using group indices directly
 You can use group indices to select streamlines directly with the
 ``select()`` method.
 
-.. GENERATED FROM PYTHON SOURCE LINES 100-109
+.. GENERATED FROM PYTHON SOURCE LINES 98-107
 
 .. code-block:: Python
 
@@ -207,7 +205,7 @@ You can use group indices to select streamlines directly with the
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 110-116
+.. GENERATED FROM PYTHON SOURCE LINES 108-114
 
 Data per group (dpg)
 --------------------
@@ -216,7 +214,7 @@ Groups can have associated metadata stored in ``data_per_group`` (dpg).
 This is useful for storing group-level statistics like mean FA, volume,
 or color codes.
 
-.. GENERATED FROM PYTHON SOURCE LINES 116-124
+.. GENERATED FROM PYTHON SOURCE LINES 114-122
 
 .. code-block:: Python
 
@@ -241,7 +239,7 @@ or color codes.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 125-130
+.. GENERATED FROM PYTHON SOURCE LINES 123-128
 
 Creating groups manually
 ------------------------
@@ -249,7 +247,7 @@ Creating groups manually
 You can create groups by assigning indices to the groups dictionary.
 Here's an example of how groups work conceptually.
 
-.. GENERATED FROM PYTHON SOURCE LINES 130-146
+.. GENERATED FROM PYTHON SOURCE LINES 128-144
 
 .. code-block:: Python
 
@@ -287,7 +285,7 @@ Here's an example of how groups work conceptually.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 147-164
+.. GENERATED FROM PYTHON SOURCE LINES 145-162
 
 Group file structure
 --------------------
@@ -307,7 +305,7 @@ directory:
 
 Each file contains a flat array of streamline indices as uint32 values.
 
-.. GENERATED FROM PYTHON SOURCE LINES 166-171
+.. GENERATED FROM PYTHON SOURCE LINES 164-169
 
 Filtering streamlines by group
 ------------------------------
@@ -315,7 +313,7 @@ Filtering streamlines by group
 A common workflow is to filter streamlines based on group membership
 and then analyze or visualize specific bundles.
 
-.. GENERATED FROM PYTHON SOURCE LINES 171-187
+.. GENERATED FROM PYTHON SOURCE LINES 169-185
 
 .. code-block:: Python
 
@@ -342,7 +340,7 @@ and then analyze or visualize specific bundles.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 188-201
+.. GENERATED FROM PYTHON SOURCE LINES 186-199
 
 Summary
 -------

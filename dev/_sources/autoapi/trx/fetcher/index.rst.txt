@@ -64,7 +64,7 @@ Module Contents
 
    :Returns:
 
-       str
+       Path
            Path to the TRX home directory.
 
 

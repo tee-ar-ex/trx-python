@@ -57,12 +57,10 @@ Loading a TRX file with metadata
 
 Let's load a TRX file and explore its metadata.
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-60
+.. GENERATED FROM PYTHON SOURCE LINES 41-58
 
 .. code-block:: Python
 
-
-    import os
 
     import numpy as np
 
@@ -72,7 +70,7 @@ Let's load a TRX file and explore its metadata.
     # Download test data
     fetch_data(get_testing_files_dict(), keys="gold_standard.zip")
     trx_home = get_home()
-    trx_path = os.path.join(trx_home, "gold_standard", "gs.trx")
+    trx_path = trx_home / "gold_standard" / "gs.trx"
 
     # Load the TRX file
     tgm = load(trx_path)
@@ -94,14 +92,14 @@ Let's load a TRX file and explore its metadata.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 61-65
+.. GENERATED FROM PYTHON SOURCE LINES 59-63
 
 Exploring Data Per Vertex (dpv)
 -------------------------------
 
 Let's see what dpv data is available.
 
-.. GENERATED FROM PYTHON SOURCE LINES 65-76
+.. GENERATED FROM PYTHON SOURCE LINES 63-74
 
 .. code-block:: Python
 
@@ -124,27 +122,27 @@ Let's see what dpv data is available.
 
  .. code-block:: none
 
-    Data Per Vertex keys: ['color_y', 'color_x', 'color_z']
-
-      color_y:
-        Shape: (104, 1)
-        Dtype: float32
-        Sample values: [20. 20. 20.]
-
-      color_x:
-        Shape: (104, 1)
-        Dtype: float32
-        Sample values: [220. 220. 220.]
+    Data Per Vertex keys: ['color_z', 'color_x', 'color_y']
 
       color_z:
         Shape: (104, 1)
         Dtype: float32
         Sample values: [60. 60. 60.]
 
+      color_x:
+        Shape: (104, 1)
+        Dtype: float32
+        Sample values: [220. 220. 220.]
+
+      color_y:
+        Shape: (104, 1)
+        Dtype: float32
+        Sample values: [20. 20. 20.]
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 77-82
+
+.. GENERATED FROM PYTHON SOURCE LINES 75-80
 
 Accessing dpv for a specific streamline
 ---------------------------------------
@@ -152,7 +150,7 @@ Accessing dpv for a specific streamline
 The dpv data is organized to match the streamlines. You can access
 the dpv values for a specific streamline using the same indices.
 
-.. GENERATED FROM PYTHON SOURCE LINES 82-93
+.. GENERATED FROM PYTHON SOURCE LINES 80-91
 
 .. code-block:: Python
 
@@ -175,21 +173,21 @@ the dpv values for a specific streamline using the same indices.
 
  .. code-block:: none
 
-    DPV 'color_y' for first streamline:
+    DPV 'color_z' for first streamline:
       Shape: (8, 1)
-      Values: [20. 20. 20. 20. 20. 20. 20. 20.]
+      Values: [60. 60. 60. 60. 60. 60. 60. 60.]
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 94-98
+.. GENERATED FROM PYTHON SOURCE LINES 92-96
 
 Exploring Data Per Streamline (dps)
 -----------------------------------
 
 Now let's examine the dps data.
 
-.. GENERATED FROM PYTHON SOURCE LINES 98-109
+.. GENERATED FROM PYTHON SOURCE LINES 96-107
 
 .. code-block:: Python
 
@@ -222,7 +220,7 @@ Now let's examine the dps data.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 110-115
+.. GENERATED FROM PYTHON SOURCE LINES 108-113
 
 DPS for filtering streamlines
 -----------------------------
@@ -230,7 +228,7 @@ DPS for filtering streamlines
 A common use case is filtering streamlines based on dps values.
 For example, selecting streamlines with high FA values.
 
-.. GENERATED FROM PYTHON SOURCE LINES 115-128
+.. GENERATED FROM PYTHON SOURCE LINES 113-126
 
 .. code-block:: Python
 
@@ -265,7 +263,7 @@ For example, selecting streamlines with high FA values.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 129-148
+.. GENERATED FROM PYTHON SOURCE LINES 127-146
 
 File structure for dpv and dps
 ------------------------------
@@ -287,7 +285,7 @@ In the TRX format, dpv and dps are stored in separate directories:
 
 The filename format is: ``name.dtype`` or ``name.dimension.dtype``
 
-.. GENERATED FROM PYTHON SOURCE LINES 150-155
+.. GENERATED FROM PYTHON SOURCE LINES 148-153
 
 Working with multi-dimensional data
 -----------------------------------
@@ -295,7 +293,7 @@ Working with multi-dimensional data
 Both dpv and dps can have multiple dimensions. For example, RGB colors
 have 3 values per vertex.
 
-.. GENERATED FROM PYTHON SOURCE LINES 155-170
+.. GENERATED FROM PYTHON SOURCE LINES 153-168
 
 .. code-block:: Python
 
@@ -329,7 +327,7 @@ have 3 values per vertex.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 171-177
+.. GENERATED FROM PYTHON SOURCE LINES 169-175
 
 Relationship between dpv and streamlines
 ----------------------------------------
@@ -338,7 +336,7 @@ It's important to understand how dpv data maps to individual streamlines.
 Each streamline's dpv values can be accessed using the streamline's
 vertex indices.
 
-.. GENERATED FROM PYTHON SOURCE LINES 177-189
+.. GENERATED FROM PYTHON SOURCE LINES 175-187
 
 .. code-block:: Python
 
@@ -376,7 +374,7 @@ vertex indices.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 190-203
+.. GENERATED FROM PYTHON SOURCE LINES 188-201
 
 Summary
 -------
@@ -395,7 +393,7 @@ you to attach any kind of information to vertices or streamlines.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.006 seconds)
+   **Total running time of the script:** (0 minutes 0.009 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_dps_dpv.py:
