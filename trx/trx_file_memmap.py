@@ -138,14 +138,14 @@ def _append_last_offsets(nib_offsets: np.ndarray, nb_vertices: int) -> np.ndarra
     )
 
 
-def _generate_filename_from_data(arr: np.ndarray, filename: str | Path) -> str:
+def _generate_filename_from_data(arr: np.ndarray, filepath: str | Path) -> str:
     """Determine the data type from array data and generate the appropriate filename.
 
     Parameters
     ----------
     arr : np.ndarray
         A NumPy array (1-2D, otherwise ValueError raised).
-    filename : str or Path
+    filepath : str or Path
         The original filename.
 
     Returns
@@ -153,9 +153,9 @@ def _generate_filename_from_data(arr: np.ndarray, filename: str | Path) -> str:
     Path
         An updated filename with appropriate extension.
     """
-    filename = Path(filename)
-    ext = "".join(filename.suffixes)
-    base = filename.name.removesuffix(ext)
+    filepath = Path(filepath)
+    ext = "".join(filepath.suffixes)
+    base = filepath.name.removesuffix(ext)
     ext = ext.lstrip(".")
     if ext:
         logging.warning("Will overwrite provided extension if needed.")
@@ -164,27 +164,27 @@ def _generate_filename_from_data(arr: np.ndarray, filename: str | Path) -> str:
     dtype = "bit" if dtype is np.dtype(bool) else dtype.name
 
     if arr.ndim == 1:
-        new_filename = f"{base}.{dtype}"
+        new_filepath = f"{base}.{dtype}"
     elif arr.ndim == 2:
         dim = arr.shape[-1]
         if dim == 1:
-            new_filename = f"{base}.{dtype}"
+            new_filepath = f"{base}.{dtype}"
         else:
-            new_filename = f"{base}.{arr.shape[-1]}.{dtype}"
+            new_filepath = f"{base}.{arr.shape[-1]}.{dtype}"
     else:
         raise ValueError("Invalid dimensionality.")
 
-    return filename.with_name(new_filename)
+    return filepath.with_name(new_filepath)
 
 
-def _get_last_ext(filename: Path) -> str:
+def _get_last_ext(filepath: Path) -> str:
     """Return the last dot-segment as the extension.
 
     Handles dimensionality-encoded filenames like 'positions.3.float32'.
 
     Parameters
     ----------
-    filename : Path
+    filepath : Path
         Input filename.
 
     Returns
@@ -192,15 +192,15 @@ def _get_last_ext(filename: Path) -> str:
     str
         Last extension.
     """
-    return f".{filename.name.split('.')[-1]}"
+    return f".{filepath.name.split('.')[-1]}"
 
 
-def _split_ext_with_dimensionality(filename: str | Path) -> Tuple[str, int, str]:
+def _split_ext_with_dimensionality(filepath: str | Path) -> Tuple[str, int, str]:
     """Take a filename and split it into its components.
 
     Parameters
     ----------
-    filename : str or Path
+    filepath : str or Path
         Input filename.
 
     Returns
@@ -208,7 +208,7 @@ def _split_ext_with_dimensionality(filename: str | Path) -> Tuple[str, int, str]
     tuple
         A tuple of (basename, dimension, extension).
     """
-    basename = Path(filename).name
+    basename = Path(filepath).name
     split = basename.split(".")
 
     if len(split) != 2 and len(split) != 3:
@@ -304,7 +304,7 @@ def _dichotomic_search(
 
 
 def _create_memmap(
-    filename: str | Path,
+    filepath: str | Path,
     mode: str = "r",
     shape: Tuple = (1,),
     dtype: np.dtype = np.float32,
@@ -315,7 +315,7 @@ def _create_memmap(
 
     Parameters
     ----------
-    filename : str or Path
+    filepath : str or Path
         Filename where the empty memmap should be created.
     mode : str, optional
         File open mode (see np.memmap for options). Default is 'r'.
@@ -333,21 +333,21 @@ def _create_memmap(
     np.ndarray
         Memory-mapped array or a zero-filled array if shape[0] is 0.
     """
-    filename = Path(filename)
+    filepath = Path(filepath)
 
     if np.dtype(dtype) == bool:
-        filename = Path(str(filename).replace(".bool", ".bit"))
+        filepath = Path(str(filepath).replace(".bool", ".bit"))
 
     # TRX format uses little-endian byte order for cross-platform compatibility
     dtype = _get_dtype_little_endian(dtype)
 
     if shape[0]:
         return np.memmap(
-            filename, mode=mode, offset=offset, shape=shape, dtype=dtype, order=order
+            filepath, mode=mode, offset=offset, shape=shape, dtype=dtype, order=order
         )
     else:
-        if not filename.is_file():
-            f = open(filename, "wb")
+        if not filepath.is_file():
+            f = open(filepath, "wb")
             f.close()
         return np.zeros(shape, dtype=dtype)
 
@@ -402,14 +402,14 @@ def load(input_obj: str | Path, check_dpg: bool = True) -> Type["TrxFile"]:
     return tgm
 
 
-def load_from_zip(filename: str | Path) -> Type["TrxFile"]:
+def load_from_zip(filepath: str | Path) -> Type["TrxFile"]:
     """Load a TrxFile from a single zipfile.
 
     Note: Does not work with compressed zipfiles.
 
     Parameters
     ----------
-    filename : str or Path
+    filepath : str or Path
         Path of the zipped TrxFile.
 
     Returns
@@ -417,7 +417,7 @@ def load_from_zip(filename: str | Path) -> Type["TrxFile"]:
     TrxFile
         TrxFile representing the read data.
     """
-    with zipfile.ZipFile(filename, mode="r") as zf:
+    with zipfile.ZipFile(filepath, mode="r") as zf:
         with zf.open("header.json") as zf_header:
             header = json.load(zf_header)
             header["VOXEL_TO_RASMM"] = np.reshape(
@@ -427,14 +427,14 @@ def load_from_zip(filename: str | Path) -> Type["TrxFile"]:
 
         files_pointer_size = {}
         for zip_info in zf.filelist:
-            elem_filename = zip_info.filename
-            ext = _get_last_ext(Path(elem_filename))
+            elem_filepath = zip_info.filename
+            ext = _get_last_ext(Path(elem_filepath))
             if ext == ".json" or zip_info.is_dir():
                 continue
 
             if not _is_dtype_valid(ext):
                 continue
-                raise ValueError(f"The dtype {elem_filename} is not supported")
+                raise ValueError(f"The dtype {elem_filepath} is not supported")
 
             if ext == ".bit":
                 ext = ".bool"
@@ -449,10 +449,10 @@ def load_from_zip(filename: str | Path) -> Type["TrxFile"]:
             zf.fp.seek(zip_info.header_offset)
             local_header = zf.fp.read(_ZIP_LOCAL_HEADER_SIZE)
             if len(local_header) < _ZIP_LOCAL_HEADER_SIZE:
-                raise ValueError(f"Truncated local file header for {elem_filename}")
+                raise ValueError(f"Truncated local file header for {elem_filepath}")
             if local_header[:4] != _ZIP_LOCAL_HEADER_SIGNATURE:
                 raise ValueError(
-                    f"Invalid local file header signature for {elem_filename}"
+                    f"Invalid local file header signature for {elem_filepath}"
                 )
             fname_len, extra_len = struct.unpack("<HH", local_header[26:30])
 
@@ -464,12 +464,12 @@ def load_from_zip(filename: str | Path) -> Type["TrxFile"]:
             size = zip_info.file_size / dtype_size
 
             if size.is_integer():
-                files_pointer_size[elem_filename] = mem_adress, int(size)
+                files_pointer_size[elem_filepath] = mem_adress, int(size)
             else:
                 raise ValueError("Wrong size or datatype")
 
     return TrxFile._create_trx_from_pointer(
-        header, files_pointer_size, root_zip=filename
+        header, files_pointer_size, root_zip=filepath
     )
 
 
@@ -498,23 +498,23 @@ def load_from_directory(directory: str | Path) -> Type["TrxFile"]:
     for root, _dirs, files in os.walk(directory):
         root = Path(root)
         for name in files:
-            elem_filename = root / name
-            ext = _get_last_ext(elem_filename)
+            elem_filepath = root / name
+            ext = _get_last_ext(elem_filepath)
             if ext == ".json":
                 continue
 
             if not _is_dtype_valid(ext):
-                raise ValueError(f"The dtype of {elem_filename} is not supported")
+                raise ValueError(f"The dtype of {elem_filepath} is not supported")
 
             if ext == ".bit":
                 ext = ".bool"
 
             dtype_size = np.dtype(ext[1:]).itemsize
-            size = elem_filename.stat().st_size / dtype_size
+            size = elem_filepath.stat().st_size / dtype_size
             if size.is_integer():
-                files_pointer_size[elem_filename] = 0, int(size)
-            elif elem_filename.stat().st_size == 1:
-                files_pointer_size[elem_filename] = 0, 0
+                files_pointer_size[elem_filepath] = 0, int(size)
+            elif elem_filepath.stat().st_size == 1:
+                files_pointer_size[elem_filepath] = 0, 0
             else:
                 raise ValueError("Wrong size or datatype")
 
@@ -774,10 +774,10 @@ def _setup_groups_for_concatenation(
             (Path(tmp_dir) / "groups").mkdir()
 
         dtype = all_groups_dtype[group_key]
-        group_filename = Path(tmp_dir) / f"groups/{group_key}.{dtype.name}"
+        group_filepath = Path(tmp_dir) / f"groups/{group_key}.{dtype.name}"
         group_len = all_groups_len[group_key]
         new_trx.groups[group_key] = _create_memmap(
-            group_filename, mode="w+", shape=(group_len,), dtype=dtype
+            group_filepath, mode="w+", shape=(group_len,), dtype=dtype
         )
 
         pos = 0
@@ -867,7 +867,7 @@ def concatenate(
 
 
 def save(
-    tgm: "TrxFile", filename: str, compression_standard: Any = zipfile.ZIP_STORED
+    tgm: "TrxFile", filepath: str, compression_standard: Any = zipfile.ZIP_STORED
 ) -> None:
     """Save a TrxFile (compressed or not).
 
@@ -875,13 +875,13 @@ def save(
     ----------
     tgm : TrxFile
         The TrxFile to save.
-    filename : str or Path
+    filepath : str or Path
         The path to save the TrxFile to.
     compression_standard : int, optional
         The compression standard to use, as defined by the ZipFile library.
         Default is zipfile.ZIP_STORED.
     """
-    ext = "".join(Path(filename).suffixes)
+    ext = "".join(Path(filepath).suffixes)
     if ext.lower() not in [".zip", ".trx", ""]:
         raise ValueError("Unsupported extension.")
 
@@ -889,17 +889,17 @@ def save(
     copy_trx.resize()
     tmp_dir_name = copy_trx._uncompressed_folder_handle.name
     if ext.lower() in [".zip", ".trx"]:
-        zip_from_folder(tmp_dir_name, filename, compression_standard)
+        zip_from_folder(tmp_dir_name, filepath, compression_standard)
     else:
-        if filename.is_dir():
-            shutil.rmtree(filename)
-        shutil.copytree(tmp_dir_name, filename)
+        if filepath.is_dir():
+            shutil.rmtree(filepath)
+        shutil.copytree(tmp_dir_name, filepath)
     copy_trx.close()
 
 
 def zip_from_folder(
     directory: str | Path,
-    filename: str | Path,
+    filepath: str | Path,
     compression_standard: Any = zipfile.ZIP_STORED,
 ) -> None:
     """Zip on-disk memmaps into a single file.
@@ -908,21 +908,21 @@ def zip_from_folder(
     ----------
     directory : str
         The path to the on-disk memmap directory.
-    filename : str
+    filepath : str
         The path where the zip file should be created.
     compression_standard : int, optional
         The compression standard to use, as defined by the ZipFile library.
         Default is zipfile.ZIP_STORED.
     """
     directory = Path(directory)
-    filename = Path(filename)
-    with zipfile.ZipFile(filename, mode="w", compression=compression_standard) as zf:
+    filepath = Path(filepath)
+    with zipfile.ZipFile(filepath, mode="w", compression=compression_standard) as zf:
         for root, _, files in os.walk(directory):
             root = Path(root)
             for name in files:
-                curr_filename = root / name
-                tmp_filename = curr_filename.relative_to(directory)
-                zf.write(curr_filename, tmp_filename)
+                curr_filepath = root / name
+                tmp_filepath = curr_filepath.relative_to(directory)
+                zf.write(curr_filepath, tmp_filepath)
 
 
 class TrxFile:
@@ -1143,10 +1143,10 @@ class TrxFile:
 
         # Only write positions and offsets if TRX is not empty
         if tmp_header["NB_STREAMLINES"] > 0 and tmp_header["NB_VERTICES"] > 0:
-            positions_filename = _generate_filename_from_data(
+            positions_filepath = _generate_filename_from_data(
                 to_dump, tmp_path / "positions"
             )
-            _ensure_little_endian(to_dump).tofile(positions_filename)
+            _ensure_little_endian(to_dump).tofile(positions_filepath)
 
             if not self._copy_safe:
                 to_dump = _append_last_offsets(
@@ -1156,10 +1156,10 @@ class TrxFile:
                 to_dump = _append_last_offsets(
                     self.streamlines._offsets, self.header["NB_VERTICES"]
                 )
-            offsets_filename = _generate_filename_from_data(
+            offsets_filepath = _generate_filename_from_data(
                 to_dump, tmp_path / "offsets"
             )
-            _ensure_little_endian(to_dump).tofile(offsets_filename)
+            _ensure_little_endian(to_dump).tofile(offsets_filepath)
 
         if len(self.data_per_vertex.keys()) > 0:
             (tmp_path / "dpv").mkdir()
@@ -1169,28 +1169,28 @@ class TrxFile:
             else:
                 to_dump = self.data_per_vertex[dpv_key]._data
 
-            dpv_filename = _generate_filename_from_data(
+            dpv_filepath = _generate_filename_from_data(
                 to_dump, tmp_path / "dpv" / dpv_key
             )
-            _ensure_little_endian(to_dump).tofile(dpv_filename)
+            _ensure_little_endian(to_dump).tofile(dpv_filepath)
 
         if len(self.data_per_streamline.keys()) > 0:
             (tmp_path / "dps").mkdir()
         for dps_key in self.data_per_streamline.keys():
             to_dump = self.data_per_streamline[dps_key]
-            dps_filename = _generate_filename_from_data(
+            dps_filepath = _generate_filename_from_data(
                 to_dump, tmp_path / "dps" / dps_key
             )
-            _ensure_little_endian(to_dump).tofile(dps_filename)
+            _ensure_little_endian(to_dump).tofile(dps_filepath)
 
         if len(self.groups.keys()) > 0:
             (tmp_path / "groups").mkdir()
         for group_key in self.groups.keys():
             to_dump = self.groups[group_key]
-            group_filename = _generate_filename_from_data(
+            group_filepath = _generate_filename_from_data(
                 to_dump, tmp_path / "groups" / group_key
             )
-            _ensure_little_endian(to_dump).tofile(group_filename)
+            _ensure_little_endian(to_dump).tofile(group_filepath)
 
             if group_key not in self.data_per_group:
                 continue
@@ -1201,10 +1201,10 @@ class TrxFile:
                 if not (tmp_path / "dpg" / group_key).is_dir():
                     (tmp_path / "dpg" / group_key).mkdir()
                 to_dump = self.data_per_group[group_key][dpg_key]
-                dpg_filename = _generate_filename_from_data(
+                dpg_filepath = _generate_filename_from_data(
                     to_dump, tmp_path / "dpg" / group_key / dpg_key
                 )
-                _ensure_little_endian(to_dump).tofile(dpg_filename)
+                _ensure_little_endian(to_dump).tofile(dpg_filepath)
 
         copy_trx = load_from_directory(tmp_path)
         copy_trx._uncompressed_folder_handle = tmp_dir
@@ -1344,14 +1344,14 @@ class TrxFile:
         logging.debug(f"Initializing lengths with dtype: {lengths_dtype.name}")
 
         # A TrxFile without init_as only contain the essential arrays
-        positions_filename = tmp_path / f"positions.3.{positions_dtype.name}"
+        positions_filepath = tmp_path / f"positions.3.{positions_dtype.name}"
         tgm.streamlines._data = _create_memmap(
-            positions_filename, mode="w+", shape=(nb_vertices, 3), dtype=positions_dtype
+            positions_filepath, mode="w+", shape=(nb_vertices, 3), dtype=positions_dtype
         )
 
-        offsets_filename = tmp_path / f"offsets.{offsets_dtype.name}"
+        offsets_filepath = tmp_path / f"offsets.{offsets_dtype.name}"
         tgm.streamlines._offsets = _create_memmap(
-            offsets_filename, mode="w+", shape=(nb_streamlines,), dtype=offsets_dtype
+            offsets_filepath, mode="w+", shape=(nb_streamlines,), dtype=offsets_dtype
         )
         tgm.streamlines._lengths = np.zeros(
             shape=(nb_streamlines,), dtype=lengths_dtype
@@ -1368,19 +1368,19 @@ class TrxFile:
                 dtype = init_as.data_per_vertex[dpv_key]._data.dtype
                 tmp_as = init_as.data_per_vertex[dpv_key]._data
                 if tmp_as.ndim == 1:
-                    dpv_filename = tmp_path / f"dpv/{dpv_key}.{dtype.name}"
+                    dpv_filepath = tmp_path / f"dpv/{dpv_key}.{dtype.name}"
                     shape = (nb_vertices, 1)
                 elif tmp_as.ndim == 2:
                     dim = tmp_as.shape[-1]
                     shape = (nb_vertices, dim)
-                    dpv_filename = tmp_path / f"dpv/{dpv_key}.{dim}.{dtype.name}"
+                    dpv_filepath = tmp_path / f"dpv/{dpv_key}.{dim}.{dtype.name}"
                 else:
                     raise ValueError("Invalid dimensionality.")
 
                 logging.debug(f"Initializing {dpv_key} (dpv) with dtype: {dtype.name}")
                 tgm.data_per_vertex[dpv_key] = ArraySequence()
                 tgm.data_per_vertex[dpv_key]._data = _create_memmap(
-                    dpv_filename, mode="w+", shape=shape, dtype=dtype
+                    dpv_filepath, mode="w+", shape=shape, dtype=dtype
                 )
                 tgm.data_per_vertex[dpv_key]._offsets = tgm.streamlines._offsets
                 tgm.data_per_vertex[dpv_key]._lengths = tgm.streamlines._lengths
@@ -1389,12 +1389,12 @@ class TrxFile:
                 dtype = init_as.data_per_streamline[dps_key].dtype
                 tmp_as = init_as.data_per_streamline[dps_key]
                 if tmp_as.ndim == 1:
-                    dps_filename = tmp_path / f"dps/{dps_key}.{dtype.name}"
+                    dps_filepath = tmp_path / f"dps/{dps_key}.{dtype.name}"
                     shape = (nb_streamlines,)
                 elif tmp_as.ndim == 2:
                     dim = tmp_as.shape[-1]
                     shape = (nb_streamlines, dim)
-                    dps_filename = tmp_path / f"dps/{dps_key}.{dim}.{dtype.name}"
+                    dps_filepath = tmp_path / f"dps/{dps_key}.{dim}.{dtype.name}"
                 else:
                     raise ValueError("Invalid dimensionality.")
 
@@ -1402,7 +1402,7 @@ class TrxFile:
                     f"Initializing {dps_key} (dps) with and dtype: {dtype.name}"
                 )
                 tgm.data_per_streamline[dps_key] = _create_memmap(
-                    dps_filename, mode="w+", shape=shape, dtype=dtype
+                    dps_filepath, mode="w+", shape=shape, dtype=dtype
                 )
 
         tgm._uncompressed_folder_handle = tmp_dir
@@ -1443,21 +1443,21 @@ class TrxFile:
 
         root = Path(root) if root is not None else None
         positions, offsets = None, None
-        for elem_filename in dict_pointer_size.keys():
+        for elem_filepath in dict_pointer_size.keys():
             if root_zip:
-                filename = root_zip
+                filepath = root_zip
             else:
-                filename = elem_filename
+                filepath = elem_filepath
 
-            zip_path = PurePosixPath(elem_filename)
+            zip_path = PurePosixPath(elem_filepath)
             folder = zip_path.parent
-            base, dim, ext = _split_ext_with_dimensionality(elem_filename)
+            base, dim, ext = _split_ext_with_dimensionality(elem_filepath)
             if ext == ".bit":
                 ext = ".bool"
-            mem_adress, size = dict_pointer_size[elem_filename]
+            mem_adress, size = dict_pointer_size[elem_filepath]
 
             if root is not None:
-                disk_folder = Path(elem_filename).parent
+                disk_folder = Path(elem_filepath).parent
                 # This is for Unix
                 if os.name != "nt" and disk_folder.is_relative_to(root):
                     relative_folder = disk_folder.relative_to(root)
@@ -1479,7 +1479,7 @@ class TrxFile:
                 if size != tgm.header["NB_VERTICES"] * 3 or dim != 3:
                     raise ValueError("Wrong data size/dimensionality.")
                 positions = _create_memmap(
-                    filename,
+                    filepath,
                     mode="r+",
                     offset=mem_adress,
                     shape=(tgm.header["NB_VERTICES"], 3),
@@ -1489,7 +1489,7 @@ class TrxFile:
                 if size != tgm.header["NB_STREAMLINES"] + 1 or dim != 1:
                     raise ValueError("Wrong offsets size/dimensionality.")
                 offsets = _create_memmap(
-                    filename,
+                    filepath,
                     mode="r+",
                     offset=mem_adress,
                     shape=(tgm.header["NB_STREAMLINES"] + 1,),
@@ -1507,7 +1507,7 @@ class TrxFile:
                     shape = (tgm.header["NB_STREAMLINES"], int(nb_scalar))
 
                 tgm.data_per_streamline[base] = _create_memmap(
-                    filename, mode="r+", offset=mem_adress, shape=shape, dtype=ext[1:]
+                    filepath, mode="r+", offset=mem_adress, shape=shape, dtype=ext[1:]
                 )
             elif folder == DPV:
                 nb_scalar = size / tgm.header["NB_VERTICES"]
@@ -1517,7 +1517,7 @@ class TrxFile:
                     shape = (tgm.header["NB_VERTICES"], int(nb_scalar))
 
                 tgm.data_per_vertex[base] = _create_memmap(
-                    filename, mode="r+", offset=mem_adress, shape=shape, dtype=ext[1:]
+                    filepath, mode="r+", offset=mem_adress, shape=shape, dtype=ext[1:]
                 )
             elif folder.parent == DPG:
                 if int(size) != dim:
@@ -1531,7 +1531,7 @@ class TrxFile:
                 if sub_folder not in tgm.data_per_group:
                     tgm.data_per_group[sub_folder] = {}
                 tgm.data_per_group[sub_folder][data_name] = _create_memmap(
-                    filename, mode="r+", offset=mem_adress, shape=shape, dtype=ext[1:]
+                    filepath, mode="r+", offset=mem_adress, shape=shape, dtype=ext[1:]
                 )
             elif folder == GROUPS:
                 # Groups are simply indices, nothing else
@@ -1541,10 +1541,10 @@ class TrxFile:
                 else:
                     shape = (int(size),)
                 tgm.groups[base] = _create_memmap(
-                    filename, mode="r+", offset=mem_adress, shape=shape, dtype=ext[1:]
+                    filepath, mode="r+", offset=mem_adress, shape=shape, dtype=ext[1:]
                 )
             else:
-                logging.error(f"{elem_filename} is not part of a valid structure.")
+                logging.error(f"{elem_filepath} is not part of a valid structure.")
 
         # All essential array must be declared
         if positions is not None and offsets is not None:
@@ -1658,7 +1658,7 @@ class TrxFile:
 
             for dpg_key in self.data_per_group[group_key].keys():
                 dpg_dtype = self.data_per_group[group_key][dpg_key].dtype
-                dpg_filename = _generate_filename_from_data(
+                dpg_filepath = _generate_filename_from_data(
                     self.data_per_group[group_key][dpg_key],
                     tmp_dir / "dpg" / group_key / dpg_key,
                 )
@@ -1667,7 +1667,7 @@ class TrxFile:
                 if dpg_key not in tgm.data_per_group[group_key]:
                     tgm.data_per_group[group_key][dpg_key] = {}
                 tgm.data_per_group[group_key][dpg_key] = _create_memmap(
-                    dpg_filename, mode="w+", shape=shape, dtype=dpg_dtype
+                    dpg_filepath, mode="w+", shape=shape, dtype=dpg_dtype
                 )
 
                 tgm.data_per_group[group_key][dpg_key][:] = self.data_per_group[

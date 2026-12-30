@@ -39,10 +39,10 @@ def test_generate_filename_from_data(
 ):
     if value_error:
         with pytest.raises(ValueError):
-            new_fn = tmm._generate_filename_from_data(arr=arr, filename=filename)
+            new_fn = tmm._generate_filename_from_data(arr=arr, filepath=filename)
             assert new_fn is None
     else:
-        new_fn = tmm._generate_filename_from_data(arr=arr, filename=filename)
+        new_fn = tmm._generate_filename_from_data(arr=arr, filepath=filename)
         assert new_fn == expected
 
 
@@ -136,16 +136,16 @@ def test_create_memmap(basename, create, expected):
         with get_trx_tmp_dir() as dirname:
             filename = Path(dirname) / basename
             fp = tmm._create_memmap(
-                filename=filename, mode="w+", shape=(3, 4), dtype=np.int16
+                filepath=filename, mode="w+", shape=(3, 4), dtype=np.int16
             )
             fp[:] = expected[:]
-            mmarr = tmm._create_memmap(filename=filename, shape=(3, 4), dtype=np.int16)
+            mmarr = tmm._create_memmap(filepath=filename, shape=(3, 4), dtype=np.int16)
             assert np.array_equal(mmarr, expected)
 
     else:
         with get_trx_tmp_dir() as dirname:
             filename = Path(dirname) / basename
-            mmarr = tmm._create_memmap(filename=filename, shape=(0,), dtype=np.int16)
+            mmarr = tmm._create_memmap(filepath=filename, shape=(0,), dtype=np.int16)
             assert filename.is_file()
             assert np.array_equal(mmarr, np.zeros(shape=(0,), dtype=np.float32))
 
